@@ -3,8 +3,6 @@
     class="sidebar-wrap row"
     v-hotkey="bulkSelectionKeymap"
   >
-    <workspace-sidebar />
-
     <!-- QUICK CONNECT -->
     <div class="tab-content flex-col expand">
       <div class="btn-wrap quick-connect">
@@ -360,7 +358,6 @@ import Noty from 'noty'
 import Split from 'split.js'
 import { mapActions, mapGetters, mapMutations, mapState } from 'vuex'
 import SidebarSortButtons from '../common/SidebarSortButtons.vue'
-import WorkspaceSidebar from './WorkspaceSidebar.vue'
 import ConnectionListItem from './connection/ConnectionListItem.vue'
 
 const log = rawLog.scope('connection-sidebar');
@@ -376,7 +373,6 @@ export default {
     TreeFolder,
     EditableText,
     SidebarSortButtons,
-    WorkspaceSidebar,
   },
   props: ['selectedConfig'],
   data: () => ({

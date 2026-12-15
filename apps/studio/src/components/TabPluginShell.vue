@@ -1,12 +1,5 @@
 <template>
-  <div
-    v-if="showUpsell"
-    class="upgrade-panel-tab-wrapper"
-  >
-    <ai-shell-upsell v-if="isAiShellPlugin" />
-    <upgrade-panel v-else :feature-name="tab.title || 'Plugins'" standalone />
-  </div>
-  <div v-else class="plugin-shell" ref="container" v-hotkey="keymap">
+  <div class="plugin-shell" ref="container" v-hotkey="keymap">
     <div class="top-panel" ref="topPanel">
       <isolated-plugin-view
         :visible="active"
@@ -89,9 +82,6 @@ import { TransportPluginTab } from "@/common/transport/TransportOpenTab";
 import IsolatedPluginView from "@/components/plugins/IsolatedPluginView.vue";
 import Vue from "vue";
 import { mapGetters } from "vuex";
-import { paidFeatureForPlugin, recordPaidFeatureUse } from "@/lib/paidFeatures";
-import UpgradePanel from "@/components/upsell/UpgradePanel.vue";
-import AiShellUpsell from "@/components/upsell/AiShellUpsell.vue";
 import type { OnViewRequestListenerParams } from "@/services/plugin/types";
 import { RunQueryResponse } from "@beekeeperstudio/plugin"
 import rawLog from '@bksLogger'
@@ -106,8 +96,6 @@ export default Vue.extend({
     QueryEditorStatusBar,
     ErrorAlert,
     IsolatedPluginView,
-    UpgradePanel,
-    AiShellUpsell,
   },
   props: {
     tab: {
@@ -136,13 +124,8 @@ export default Vue.extend({
     };
   },
   computed: {
-    ...mapGetters(["isCommunity"]),
-    showUpsell() {
-      // Official bks-* plugins need a license; community plugins work in every edition
-      return this.isCommunity && this.tab.context.pluginId.startsWith("bks-");
-    },
     shouldInitialize() {
-      return !this.showUpsell && this.active && !this.initialized;
+      return this.active && !this.initialized;
     },
     isAiShellPlugin() {
       return this.tab.context.pluginId === "bks-ai-shell";
@@ -180,8 +163,6 @@ export default Vue.extend({
   methods: {
     initialize() {
       this.initialized = true;
-      const paidFeature = paidFeatureForPlugin(this.tab.context.pluginId);
-      if (paidFeature) recordPaidFeatureUse(paidFeature);
 
       if (this.split) {
         this.split.destroy();

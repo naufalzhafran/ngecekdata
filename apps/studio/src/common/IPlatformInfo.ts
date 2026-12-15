@@ -1,4 +1,4 @@
-import type { BksVersion } from '@/lib/license';
+import type { BksVersion } from '@/common/version';
 import type { Platform } from '@/types';
 
 export interface IPlatformInfo {
@@ -46,7 +46,6 @@ export interface IPlatformInfo {
   updatesDisabled: boolean,
   appVersion: string,
   parsedAppVersion: BksVersion,
-  cloudUrl: string,
   locale: string,
   // Resolved log level pushed from main when the renderer requests
   // platformInfo. Renderer applies this to its console + ipc transports

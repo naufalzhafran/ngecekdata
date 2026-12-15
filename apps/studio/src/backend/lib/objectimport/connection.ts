@@ -8,18 +8,10 @@ import { camelCaseObjectKeys } from "@/common/utils";
 
 export class ConnectionImporter extends ObjectImporter<ICloudSavedConnection> {
     async importFolders(folders: IFolder[]): Promise<IFolder[]> {
-      if (this.client) {
-        return await this.client.connectionFolders.import(folders);
-      } else {
-        return await AppDbHandlers['appdb/connectionFolder/save']({ obj: folders, options: {} });
-      }
+      return await AppDbHandlers['appdb/connectionFolder/save']({ obj: folders, options: {} });
     }
     async importItems(items: ICloudSavedConnection[]): Promise<ICloudSavedConnection[]> {
-      if (this.client) {
-        return await this.client.connections.import(items);
-      } else {
-        return await AppDbHandlers['appdb/saved/save']({ obj: items, options: {} });
-      }
+      return await AppDbHandlers['appdb/saved/save']({ obj: items, options: {} });
     }
 
     async readObjectFromPath(dir: string, name: string, parentId?: number): Promise<ObjectDescriptor<ICloudSavedConnection>> {

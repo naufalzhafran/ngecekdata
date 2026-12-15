@@ -83,23 +83,6 @@
           </button>
         </div>
       </div>
-      <!-- Show the upsell buttons even if there are no license disabled themes -->
-      <template v-if="isCommunity">
-        <div class="license-notice">
-          <span>Upgrade to unlock Community themes</span>
-          <upsell-buttons />
-        </div>
-        <div class="theme-list">
-          <theme-preview
-            v-for="theme in licenseDisabledThemes"
-            :key="theme.manifest.id"
-            :theme="theme"
-            @change="setThemeId"
-            @view="openPage"
-            @uninstall="uninstall"
-          />
-        </div>
-      </template>
     </control-row>
     <config-page
       id="community-themes"
@@ -211,7 +194,6 @@ import ControlRow from "@/components/common/ControlRow.vue";
 import ErrorAlert from "@/components/common/ErrorAlert.vue";
 import ExtensionPage from "@/components/plugins/ExtensionPage.vue";
 import PluginList from "@/components/plugins/PluginList.vue";
-import UpsellButtons from "@/components/upsell/common/UpsellButtons.vue";
 import type {
   ExtensionOrigin,
   ExtensionRegistryEntry,
@@ -243,7 +225,6 @@ export default Vue.extend({
     ErrorAlert,
     ExtensionPage,
     PluginList,
-    UpsellButtons,
   },
   inject: ["config"],
   data() {
@@ -257,7 +238,6 @@ export default Vue.extend({
     };
   },
   computed: {
-    ...mapGetters(["isCommunity"]),
     ...mapState("themes/snapshots", {
       installedThemes: "all",
     }),
@@ -326,13 +306,6 @@ export default Vue.extend({
         (theme) => !theme.disableState.disabled,
       );
     },
-    licenseDisabledThemes(): ThemeSnapshot[] {
-      return this.installedThemes.filter(
-        (theme) =>
-          theme.disableState.disabled &&
-          theme.disableState.reason === "license-required",
-      );
-    },
   },
   async mounted() {
     await this.reload();
@@ -376,13 +349,6 @@ export default Vue.extend({
         }
       } catch (e) {
         log.error(e);
-        if (
-          e instanceof ThemeSystemError &&
-          e.code === "LICENSE_REQUIRED"
-        ) {
-          this.$root.$emit(AppEvent.upgradeModal, "Community Themes");
-          return;
-        }
         this.patchCatalogItem(id, { error: e });
         this.$noty.error(`Failed to install theme: ${e.message}`);
       } finally {
@@ -646,20 +612,4 @@ export default Vue.extend({
   }
 }
 
-.license-notice {
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 1.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border-subtle);
-  color: var(--text-muted);
-
-  &::v-deep .upsell-buttons {
-    margin-top: 0.5rem;
-
-    .alert {
-      margin-inline: 0;
-    }
-  }
-}
 </style>

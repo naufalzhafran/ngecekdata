@@ -95,7 +95,7 @@ import FilePicker from '@/components/common/form/FilePicker.vue'
 
 // Shared CLI binary path picker used by the Azure (`az`) and AWS (`aws`) auth
 // forms. Mirrors the backup-tool "binary location" pattern from
-// BaseCommandClient.ts: a file picker that returns symlinks unresolved on
+// the old backup tool picker: a file picker that returns symlinks unresolved on
 // macOS, plus a "Find" action that runs `which`/`where` (extended with the
 // Homebrew bin dirs on macOS) via the shared `cli/which` handler.
 //

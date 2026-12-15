@@ -4,17 +4,12 @@ import { RequestError } from "@octokit/request-error";
 import { ExtensionManifest as Manifest, ExtensionRepository, Release, RawPluginRegistryEntry, RegistryConfig, ExtensionRegistryEntry } from "@/services/plugin/types";
 import { ExtensionRepositoryError } from "@/lib/errors";
 import rawLog from "@bksLogger";
-import { PluginsController } from "@/lib/cloud/controllers/PluginsController";
-import { CloudClient } from "@/lib/cloud/CloudClient";
-import BksConfig from "@/common/bksConfig";
-import platform_info from "@/common/platform_info";
 import { UserSetting } from "@/common/appdb/models/user_setting";
 
 const log = rawLog.scope("ExtensionRepositoryService");
 
 export default class ExtensionRepositoryService {
   private octokit: Octokit;
-  private controller: PluginsController;
 
   constructor(private options?: { octokitOptions?: OctokitOptions }) {
   }
@@ -24,26 +19,16 @@ export default class ExtensionRepositoryService {
 
     this.octokit = new Octokit({
       baseUrl: process.env.BKS_PLUGIN_GITHUB_API_BASE_URL,
-      userAgent: "Beekeeper Studio",
+      userAgent: "ngecekdata",
       auth: token ?? process.env.BKS_PLUGIN_GITHUB_TOKEN,
       log,
       ...this.options?.octokitOptions,
     });
-    this.controller = CloudClient.getPluginsController(platform_info.cloudUrl);
   }
 
   async fetchRegistry(config: RegistryConfig): Promise<ExtensionRegistryEntry[]> {
-    let raw = [];
-    if (BksConfig.pluginSystem.proxyGithubPluginRequests && (config.origin === 'official' || config.origin === 'community')) {
-       raw = await this.controller.getRegistry(config.name);
-    } else {
-      // Custom is going to have to go through local GitHub API, we aren't going to cache for them
-      raw = await this.fetchJson(
-        config.owner,
-        config.repo,
-        config.file
-      )
-    }
+    // Registries are always read straight from GitHub.
+    const raw = await this.fetchJson(config.owner, config.repo, config.file)
 
     return raw.map((entry) => ({
       ...entry,
@@ -51,15 +36,10 @@ export default class ExtensionRepositoryService {
     }));
   }
 
-  async fetchPluginRepository(owner: string, repo: string, origin: string): Promise<ExtensionRepository> {
-    if (BksConfig.pluginSystem.proxyGithubPluginRequests && (origin === 'official' || origin === 'community')) {
-      const pluginRepo = await this.controller.getRepository(owner, repo);
-      return pluginRepo;
-    } else {
-      const latestRelease = await this.fetchLatestRelease(owner, repo);
-      const readme = await this.fetchReadme(owner, repo);
-      return { latestRelease, readme };
-    }
+  async fetchPluginRepository(owner: string, repo: string, _origin: string): Promise<ExtensionRepository> {
+    const latestRelease = await this.fetchLatestRelease(owner, repo);
+    const readme = await this.fetchReadme(owner, repo);
+    return { latestRelease, readme };
   }
 
 

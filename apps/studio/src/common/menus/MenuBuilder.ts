@@ -46,7 +46,6 @@ export default class extends DefaultMenu {
       submenu: [
         this.menuItems.reload,
         this.menuItems.simulatePlatform,
-        this.menuItems.licenseState,
         this.menuItems.themePlayground,
       ],
     }
@@ -66,20 +65,13 @@ export default class extends DefaultMenu {
         this.menuItems.addBeekeeper,
         this.menuItems.showUserConfig,
         this.menuItems.devtools,
-        // Moved to ngecekdata menu for mac
-        ...(!this.platformInfo.isMac ? [this.menuItems.checkForUpdate] : []),
         this.menuItems.restart,
         { type: 'separator' },
         // Moved to ngecekdata menu for mac
         ...(!this.platformInfo.isMac ? [this.menuItems.about] : []),
-        this.menuItems.enterLicense,
       ]
     };
 
-    // MSI installs only get the versions IT deploys
-    if ((!this.platformInfo.isLinux || this.platformInfo.isAppImage) && !this.platformInfo.isMsi) {
-      helpMenu.submenu.push(this.menuItems.toggleBeta)
-    }
 
     return helpMenu;
   }
@@ -92,7 +84,6 @@ export default class extends DefaultMenu {
         role: "appMenu",
         submenu: [
           this.menuItems.about,
-          this.menuItems.checkForUpdate,
           { type: 'separator' },
           { role: 'services' },
           { type: 'separator' },
@@ -155,8 +146,6 @@ export default class extends DefaultMenu {
         id: "tools",
         label: "Tools",
         submenu: [
-          this.menuItems.backupDatabase,
-          this.menuItems.restoreDatabase,
           this.menuItems.exportTables,
           ...(this.bksConfig.security.lockMode === "pin" ? [this.menuItems.updatePin] : []),
           { type: 'separator' },

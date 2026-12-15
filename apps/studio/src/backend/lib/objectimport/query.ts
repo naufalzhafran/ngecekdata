@@ -9,19 +9,11 @@ import { AppDbHandlers } from "@/handlers/appDbHandlers";
 
 export class QueryImporter extends ObjectImporter<ISavedQuery> {
   async importFolders(folders: IFolder[]): Promise<IFolder[]> {
-    if (this.client) {
-      return this.client.queryFolders.import(folders);
-    } else {
-      return AppDbHandlers[`appdb/queryFolder/save`]({ obj: folders, options: {} });
-    }
+    return AppDbHandlers[`appdb/queryFolder/save`]({ obj: folders, options: {} });
   }
 
   async importItems(items: ISavedQuery[]): Promise<ISavedQuery[]> {
-    if (this.client) {
-      return await this.client.queries.import(items);
-    } else {
-      return await AppDbHandlers[`appdb/query/save`]({ obj: items, options: {} });
-    }
+    return await AppDbHandlers[`appdb/query/save`]({ obj: items, options: {} });
   }
 
   async readObjectFromPath(dir: string, name: string, parentId?: number): Promise<ObjectDescriptor<ISavedQuery>> {

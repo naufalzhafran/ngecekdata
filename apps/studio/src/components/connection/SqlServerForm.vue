@@ -187,11 +187,6 @@
         }
 
         // Integrated (Windows/Kerberos) and Azure auth are both paid features.
-        if (this.$store.getters.isCommunity) {
-          this.$root.$emit(AppEvent.upgradeModal, "Enterprise Authentication");
-          this.authType = 'default'
-          return
-        }
 
         if (this.authType === 'windows') {
           this.azureAuthEnabled = false

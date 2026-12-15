@@ -11,12 +11,6 @@
       </div>
     </div>
   </div>
-  <div
-    v-else-if="isCommunity"
-    class="upgrade-panel-tab-wrapper"
-  >
-    <upgrade-panel feature-name="Multi-Table Export" standalone />
-  </div>
   <div v-else class="import-export__wrapper tabcontent">
     <div class="import-export__container">
       <stepper
@@ -99,12 +93,10 @@
 
 <script>
   import { mapGetters, mapState, mapMutations } from 'vuex'
-  import { recordPaidFeatureUse } from '@/lib/paidFeatures'
   import Stepper from '../stepper/Stepper.vue'
   import ExportObjects from './ExportObjects.vue'
   import ExportOptions from './ExportOptions.vue'
   import ExportConfirmation from './ExportConfirmation.vue'
-  import UpgradePanel from '@/components/upsell/UpgradePanel.vue'
 
   import { ExportStatus } from '../../lib/export/models'
   import StatusBar from '@/components/common/StatusBar.vue';
@@ -114,7 +106,6 @@
     components: {
       Stepper,
       StatusBar,
-      UpgradePanel
     },
     props: ['schema', 'tab', 'active'],
     data() {
@@ -214,7 +205,6 @@
         this.$native.files.showItemInFolder(this.tableOptions.filePath)
       },
       async startExport() {
-        recordPaidFeatureUse('multi-table-export')
         // Hide any success modal that might be showing already
         this.$modal.hide(`success-modal-${this.tab.id}`);
 
@@ -317,9 +307,6 @@
       },
     },
     async mounted() {
-      // The tab content is gated behind UpgradePanel, so opening it at all is
-      // use of the feature; running the export below counts again.
-      if (this.isSupported && !this.isCommunity) recordPaidFeatureUse('multi-table-export')
       await this.$store.dispatch('multiTableExports/reset')
       await this.$store.dispatch('exports/removeInactive')
     }

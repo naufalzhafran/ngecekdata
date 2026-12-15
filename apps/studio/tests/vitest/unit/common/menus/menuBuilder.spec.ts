@@ -20,17 +20,15 @@ function helpMenuIds(platform: Partial<IPlatformInfo>) {
 }
 
 describe("MenuBuilder help menu", () => {
-  const windows = { isWindows: true, isMac: false, isLinux: false };
-
-  it("offers update checks and the release channel on Windows", () => {
-    const ids = helpMenuIds({ ...windows, isMsi: false });
-    expect(ids).toContain("updatecheck");
-    expect(ids).toContain("toggle-beta");
-  });
-
-  it("keeps update checks but hides the release channel for MSI installs", () => {
-    const ids = helpMenuIds({ ...windows, isMsi: true });
-    expect(ids).toContain("updatecheck");
+  // ngecekdata has no built-in updater or release channels.
+  it.each([
+    ["Windows", { isWindows: true, isMac: false, isLinux: false, isMsi: false }],
+    ["Windows MSI", { isWindows: true, isMac: false, isLinux: false, isMsi: true }],
+    ["macOS", { isWindows: false, isMac: true, isLinux: false }],
+    ["Linux", { isWindows: false, isMac: false, isLinux: true }],
+  ])("has no update check or release channel on %s", (_name, platform) => {
+    const ids = helpMenuIds(platform);
+    expect(ids).not.toContain("updatecheck");
     expect(ids).not.toContain("toggle-beta");
   });
 });

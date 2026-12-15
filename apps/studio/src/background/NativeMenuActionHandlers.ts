@@ -7,9 +7,6 @@ import platformInfo from '../common/platform_info'
 import path from 'path'
 import { IGroupedUserSettings } from '../common/appdb/models/user_setting'
 import { IMenuActionHandler } from '@/common/interfaces/IMenuActionHandler'
-import { autoUpdater } from "electron-updater"
-import { DevLicenseState } from '@/lib/license';
-import { setAllowBeta } from './update_manager'
 import { CustomMenuAction } from '@/types'
 import { ensureConfigFile, userConfigPath } from '@/common/bksConfig/mainBksConfig'
 import rawLog from '@bksLogger'
@@ -146,10 +143,6 @@ export default class NativeMenuActionHandlers implements IMenuActionHandler {
     shell.showItemInFolder(filePath)
   }
 
-  checkForUpdates(_menuItem: Electron.MenuItem, _win: Electron.BrowserWindow): void {
-    autoUpdater.checkForUpdates()
-  }
-
   devtools(_1: Electron.MenuItem, win: ElectronWindow): void {
     if (win) win.webContents.toggleDevTools()
   }
@@ -172,10 +165,6 @@ export default class NativeMenuActionHandlers implements IMenuActionHandler {
 
   newQuery = (_1: Electron.MenuItem, win: ElectronWindow): void => {
     if (win) win.webContents.send(AppEvent.newTab)
-  }
-
-  enterLicense = (_menuItem: Electron.MenuItem, win: Electron.BrowserWindow) => {
-    if (win) win.webContents.send(AppEvent.enterLicense)
   }
 
   newTab = this.newQuery
@@ -211,20 +200,8 @@ export default class NativeMenuActionHandlers implements IMenuActionHandler {
     if (win) win.webContents.send(AppEvent.disconnect)
   }
 
-  backupDatabase = (_1: Electron.MenuItem, win: ElectronWindow) => {
-    if (win) win.webContents.send(AppEvent.backupDatabase)
-  }
-
-  restoreDatabase = (_1: Electron.MenuItem, win: ElectronWindow) => {
-    if (win) win.webContents.send(AppEvent.restoreDatabase)
-  }
-
   exportTables = (_1: Electron.MenuItem, win: ElectronWindow) => {
     if (win) win.webContents.send(AppEvent.exportTables)
-  }
-
-  upgradeModal = (_menuItem: Electron.MenuItem, win: ElectronWindow) => {
-    if (win) win.webContents.send(AppEvent.upgradeModal);
   }
 
   importSqlFiles = (_menuItem: Electron.MenuItem, win: ElectronWindow) => {
@@ -255,24 +232,8 @@ export default class NativeMenuActionHandlers implements IMenuActionHandler {
     await setConfirmWindowClose(this.settings, !!this.settings.dontConfirmWindowClose?.value)
   }
 
-  switchLicenseState = async (state: Electron.MenuItem | DevLicenseState, win: ElectronWindow) => {
-    if (win) win.webContents.send(AppEvent.switchLicenseState, state)
-  }
-
   simulatePlatform = async (platform: Electron.MenuItem | string, win: ElectronWindow) => {
     if (win) win.webContents.send(AppEvent.simulatePlatform, platform)
-  }
-
-  toggleBeta = async (menuItem: Electron.MenuItem): Promise<void> => {
-    const label = _.isString(menuItem) ? menuItem : menuItem.label
-    const beta = label.toLowerCase() == 'beta';
-    this.settings.useBeta.userValue = beta;
-    await this.settings.useBeta.save()
-    getActiveWindows().forEach( window => {
-      window.send(AppEvent.settingsChanged)
-    })
-    setAllowBeta(this.settings.useBeta.value as boolean);
-    autoUpdater.checkForUpdates();
   }
 
   managePlugins = (_menuItem: Electron.MenuItem, win: ElectronWindow): void => {

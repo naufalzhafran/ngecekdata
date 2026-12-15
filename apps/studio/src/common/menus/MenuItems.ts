@@ -1,18 +1,10 @@
 import { IMenuActionHandler } from '@/common/interfaces/IMenuActionHandler';
-import { DevLicenseState } from '@/lib/license';
 import { IPlatformInfo } from '../IPlatformInfo';
 import { IGroupedUserSettings } from '../transport/TransportUserSetting';
 
 
 export function menuItems(actionHandler: IMenuActionHandler, settings: IGroupedUserSettings, platformInfo: IPlatformInfo) {
   return {
-    upgradeModal: (label: string) => {
-      return {
-        id: `upgrade-${label}`,
-        label: label,
-        click: actionHandler.upgradeModal
-      }
-    },
     quit: {
       id: 'quit',
       label: platformInfo.isMac ? 'Quit' : 'Exit',
@@ -151,13 +143,8 @@ export function menuItems(actionHandler: IMenuActionHandler, settings: IGroupedU
     },
     restart: {
       id: 'restart',
-      label: "Restart Beekeeper",
+      label: "Restart ngecekdata",
       click: actionHandler.restart
-    },
-    checkForUpdate: {
-      id: 'updatecheck',
-      label: 'Check for Software Updates',
-      click: actionHandler.checkForUpdates
     },
     opendocs : {
       id: 'opendocs',
@@ -278,24 +265,6 @@ export function menuItems(actionHandler: IMenuActionHandler, settings: IGroupedU
       label: "Appearance",
       click: actionHandler.openAppearanceModal,
     },
-    enterLicense: {
-      id: 'enter-license',
-      label: "Manage License Keys",
-      click: actionHandler.enterLicense,
-
-    },
-    backupDatabase: {
-      id: 'backup-database',
-      label: "Create a Database Backup",
-      click: actionHandler.backupDatabase,
-      enabled: false,
-    },
-    restoreDatabase: {
-      id: 'restore-database',
-      label: "Restore a Database Backup",
-      click: actionHandler.restoreDatabase,
-      enabled: false,
-    },
     exportTables: {
       id: 'export-tables',
       label: 'Export Data',
@@ -333,63 +302,6 @@ export function menuItems(actionHandler: IMenuActionHandler, settings: IGroupedU
           click: (item, win) => actionHandler.simulatePlatform(item, win, 'flatpak'),
         },
       ],
-    },
-    licenseState: {
-      id: "license-state",
-      label: "DEV Switch License State",
-      submenu: [
-        { label: ">>> BEWARE: ALL LICENSES WILL BE LOST! <<<" },
-        {
-          label: "First time install (no license; the trial starts on its own)",
-          click: (item, win) => actionHandler.switchLicenseState(item, win, DevLicenseState.firstInstall),
-        },
-        {
-          label: "On a trial license (day one)",
-          click: (item, win) => actionHandler.switchLicenseState(item, win, DevLicenseState.onTrial),
-        },
-        {
-          label: "On a trial license, 9 days left",
-          click: (item, win) => actionHandler.switchLicenseState(item, win, DevLicenseState.trialNineDaysLeft),
-        },
-        {
-          label: "On a trial license, last day",
-          click: (item, win) => actionHandler.switchLicenseState(item, win, DevLicenseState.trialLastDay),
-        },
-        {
-          label: "Trial expired (shows the trial-ended dialog)",
-          click: (item, win) => actionHandler.switchLicenseState(item, win, DevLicenseState.trialExpired),
-        },
-        {
-          label: "On an active paid license",
-          click: (item, win) => actionHandler.switchLicenseState(item, win, DevLicenseState.activePaidLicense),
-        },
-        {
-          label: "On an expired, lifetime license, that covers this version",
-          click: (item, win) => actionHandler.switchLicenseState(item, win, DevLicenseState.expiredLifetimeCoversThisVersion),
-        },
-        {
-          label: "On an expired, lifetime license, that covers an earlier version (shows the version dialog)",
-          click: (item, win) => actionHandler.switchLicenseState(item, win, DevLicenseState.expiredLifetimeCoversEarlierVersion),
-        },
-      ],
-    },
-    toggleBeta: {
-      id: "toggle-beta",
-      label: "Release Channel",
-      submenu: [
-        {
-          type: 'radio',
-          label: 'Stable',
-          click: actionHandler.toggleBeta,
-          checked: settings?.useBeta?.value == false
-        },
-        {
-          type: 'radio',
-          label: 'Beta',
-          click: actionHandler.toggleBeta,
-          checked: settings?.useBeta?.value == true
-        }
-      ]
     },
     themePlayground: {
       id: 'theme-playground',

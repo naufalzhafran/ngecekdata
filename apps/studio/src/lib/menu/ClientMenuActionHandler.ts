@@ -17,7 +17,6 @@ export default class ClientMenuActionHandler implements IMenuActionHandler {
   constructor() {
     // TODO: implement
   }
-  upgradeModal = () => send('upgradeModal')
 
   quit = () => send('quit')
   undo = () => send('undo')
@@ -50,21 +49,13 @@ export default class ClientMenuActionHandler implements IMenuActionHandler {
   addBeekeeper = () => send('addBeekeeper')
   togglePrimarySidebar = () => send('togglePrimarySidebar')
   toggleSecondarySidebar = () => send('toggleSecondarySidebar')
-  enterLicense = () => send('enterLicense')
-  backupDatabase = () => send('backupDatabase')
-  restoreDatabase = () => send('restoreDatabase')
   exportTables = () => send('exportTables')
-  checkForUpdates = () => send('checkForUpdates')
   importSqlFiles = () => send('importSqlFiles')
   importConnectionFiles = () => send('importConnectionFiles')
   toggleMinimalMode = () => send('toggleMinimalMode')
   togglePrivacyMode = () => send('togglePrivacyMode')
   toggleConfirmWindowClose = () => send('toggleConfirmWindowClose')
-  switchLicenseState = (_menuItem, _win, type) => send('switchLicenseState', type)
   simulatePlatform = (_menuItem, _win, platform) => send('simulatePlatform', platform)
-  toggleBeta = (menuItem) => {
-    send('toggleBeta', menuItem);
-  }
   updatePin = () => send('updatePin')
   managePlugins = () => send("managePlugins")
   themePlayground = () => send("themePlayground")

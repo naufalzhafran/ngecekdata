@@ -7,7 +7,7 @@
  * ```ts
  * export const CloudConnectionFolderModule = {
  *   actions: {
- *     ...actionsFor<IConnectionFolder>("connectionFolders", {}),
+ *     ...utilActionsFor<IConnectionFolder>("connectionFolders", {}),
  *     ...treeActions<IConnectionFolder>({ plural: "parentIds", singular: "parentId" }),
  *     ...folderableActions<IConnectionFolder>(),
  *   },

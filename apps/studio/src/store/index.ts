@@ -28,14 +28,10 @@ import { ElectronUtilityConnectionClient } from '@/lib/utility/ElectronUtilityCo
 import { SmartLocalStorage } from '@/common/LocalStorage'
 
 import { LicenseModule } from './modules/LicenseModule'
-import { CredentialsModule, WSWithClient } from './modules/CredentialsModule'
+import { CredentialsModule } from './modules/CredentialsModule'
 import { UserEnumsModule } from './modules/UserEnumsModule'
 import MultiTableExportStoreModule from './modules/exports/MultiTableExportModule'
-import ImportStoreModule from './modules/imports/ImportStoreModule'
-import { BackupModule } from './modules/backup/BackupModule'
-import { CloudClient } from '@/lib/cloud/CloudClient'
 import { ConnectionTypes, SnowflakeAuthType, SurrealAuthType } from '@/lib/db/types'
-import { recordConnectionFeatureUse } from '@/lib/paidFeatures'
 import { SidebarModule, State as SidebarState } from './modules/SidebarModule'
 import { isVersionLessThanOrEqual, parseVersion } from '@/common/version'
 import { PopupMenuModule } from './modules/PopupMenuModule'
@@ -43,7 +39,6 @@ import { WebPluginManagerStatus } from '@/services/plugin'
 import { MenuBarModule } from './modules/MenuBarModule'
 import { PluginsModule, PluginsState } from './modules/plugins'
 import { VimStoreModule } from './modules/VimStoreModule'
-import { pluralize } from '@/vendor/pluralize'
 
 
 const log = RawLog.scope('store/index')
@@ -156,8 +151,6 @@ const store = new Vuex.Store<State>({
     userEnums: UserEnumsModule,
     pinnedConnections: PinConnectionModule,
     multiTableExports: MultiTableExportStoreModule,
-    imports: ImportStoreModule,
-    backups: BackupModule,
     sidebar: SidebarModule,
     popupMenu: PopupMenuModule,
     menuBar: MenuBarModule,
@@ -211,35 +204,20 @@ const store = new Vuex.Store<State>({
     friendlyConnectionType(state) {
       return ConnectionTypes.find((ct) => ct.value == state.connectionType)?.name ?? "Default Connection"
     },
-    workspace(state, getters): IWorkspace {
-      if (state.workspaceId === LocalWorkspace.id) return LocalWorkspace
-
-      const workspaces: WSWithClient[] = getters['credentials/workspaces']
-      const result = workspaces.find(({workspace }) => workspace.id === state.workspaceId)
-
-      if (!result) return LocalWorkspace
-      return result.workspace
+    workspace(): IWorkspace {
+      return LocalWorkspace
     },
-    isCloud(state: State) {
-      return state.workspaceId !== LocalWorkspace.id
+    isCloud() {
+      return false
     },
-    workspaceEmail(_state: State, getters): string | null {
-      return getters.cloudClient?.options?.email || null
+    workspaceEmail(): string | null {
+      return null
     },
     pollError(state) {
       return DataModules.map((module) => {
         const pollError = state[module.path]['pollError']
         return pollError || null
       }).find((e) => !!e)
-    },
-    cloudClient(state: State, getters): CloudClient | null {
-      if (state.workspaceId === LocalWorkspace.id) return null
-
-      const workspaces: WSWithClient[] = getters['credentials/workspaces']
-      const result = workspaces.find(({workspace}) => workspace.id === state.workspaceId)
-      if (!result) return null
-      return result.client.cloneWithWorkspace(result.workspace.id)
-
     },
     dialect(state: State): Dialect | null {
       if (!state.usedConfig) return null
@@ -526,16 +504,9 @@ const store = new Vuex.Store<State>({
 
     updateWindowTitle(context) {
       const config = context.state.usedConfig
-      let title = config
+      const title = config
         ? `${BeekeeperPlugin.buildConnectionName(config, context.state.database)} - ngecekdata`
         : 'ngecekdata'
-      if (context.getters.isTrial && context.getters.isUltimate) {
-        const days = context.rootGetters['licenses/licenseDaysLeft']
-        title += ` - Free Trial (${pluralize('day', days, true)} left)`
-      }
-      if (context.getters.isCommunity) {
-        title += ' - Free Version'
-      }
       context.commit('updateWindowTitle', title)
       window.main.setWindowTitle(title);
     },
@@ -617,13 +588,6 @@ const store = new Vuex.Store<State>({
           window.main.enableConnectionMenuItems();
           context.commit('connected', true);
           context.dispatch('updateWindowTitle', resolvedConfig)
-          // Premium engines and enterprise auth are paid features; the
-          // trial-ended dialog leads with what was actually used.
-          recordConnectionFeatureUse(resolvedConfig)
-
-          if (supportedFeatures.backups) {
-            context.dispatch('backups/setConnectionConfigs', { config: resolvedConfig, supportedFeatures, serverConfig });
-          }
 
           if (resolvedConfig.connectionType === 'surrealdb' &&
             resolvedConfig.surrealDbOptions?.authType === SurrealAuthType.Root) {
@@ -953,9 +917,6 @@ const store = new Vuex.Store<State>({
       await context.dispatch('licenses/init')
       await context.dispatch('userEnums/init')
       await context.dispatch('updateWindowTitle')
-    },
-    licenseEntered(context) {
-      context.dispatch('updateWindowTitle')
     },
     toggleFlag(context, { flag, value }: { flag: string, value?: boolean }) {
       if (typeof value === 'undefined') {

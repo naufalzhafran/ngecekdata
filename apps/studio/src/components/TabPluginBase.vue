@@ -1,8 +1,5 @@
 <template>
-  <div v-if="isCommunity && tab.context.pluginId.startsWith('bks-')" class="upgrade-panel-tab-wrapper">
-    <upgrade-panel :feature-name="tab.title || 'Plugins'" standalone />
-  </div>
-  <div v-else class="plugin-base" ref="container">
+  <div class="plugin-base" ref="container">
     <isolated-plugin-view
       :visible="active"
       :plugin-id="tab.context.pluginId"
@@ -20,17 +17,14 @@ import { TransportPluginTab } from "@/common/transport/TransportOpenTab";
 import IsolatedPluginView from "@/components/plugins/IsolatedPluginView.vue";
 import Vue from "vue";
 import { mapGetters } from "vuex";
-import UpgradePanel from "@/components/upsell/UpgradePanel.vue";
 import { OnViewRequestListenerParams } from "@/services/plugin/types";
 import rawLog from "@bksLogger";
-import { paidFeatureForPlugin, recordPaidFeatureUse } from "@/lib/paidFeatures";
 
 const log = rawLog.scope("TabPluginBase");
 
 export default Vue.extend({
   components: {
     IsolatedPluginView,
-    UpgradePanel,
   },
 
   props: {
@@ -43,28 +37,12 @@ export default Vue.extend({
 
   data() {
     return {
-      usageRecorded: false,
     };
   },
 
   computed: {
-    ...mapGetters(["isCommunity"]),
   },
 
-  watch: {
-    active: {
-      immediate: true,
-      handler(active: boolean) {
-        // A paid plugin (ER diagrams) counts as used the first time its tab is
-        // actually shown, not when it is merely restored in the background.
-        if (!active || this.isCommunity || this.usageRecorded) return;
-        const paidFeature = paidFeatureForPlugin(this.tab.context.pluginId);
-        if (!paidFeature) return;
-        recordPaidFeatureUse(paidFeature);
-        this.usageRecorded = true;
-      },
-    },
-  },
 
   methods: {
     async handleRequest({

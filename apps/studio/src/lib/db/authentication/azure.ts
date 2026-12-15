@@ -1,6 +1,4 @@
 import * as msal from '@azure/msal-node';
-import axios, {AxiosResponse} from 'axios';
-import {wait} from '@shared/lib/wait';
 import rawLog from '@bksLogger';
 import {TokenCache} from '@/common/appdb/models/token_cache';
 import globals from '@/common/globals';
@@ -12,25 +10,6 @@ import BksConfig from '@/common/bksConfig';
 import platformInfo from "@/common/platform_info";
 
 const log = rawLog.scope('auth/azure');
-
-type CloudTokenResponse = {
-  cloud_token: CloudToken,
-  errors: [],
-  status: number,
-  success: boolean
-}
-
-type Response = AxiosResponse<CloudTokenResponse, any>;
-
-export interface CloudToken {
-  id: string,
-  created_at: string,
-  updated_at: string,
-  params: string,
-  status: string,
-  url: string,
-  fulfillment_url: string
-}
 
 export interface AuthConfig {
   type: string,
@@ -197,7 +176,6 @@ const cachePlugin = {
 export class AzureAuthService {
   private pca: msal.PublicClientApplication;
 
-  private signal?: AbortSignal;
 
   private authId?: number;
 
@@ -260,18 +238,16 @@ export class AzureAuthService {
     }
   }
 
-  // Always returns a new token (silent refresh, or browser sign-in if that fails) rather
+  // Always returns a new token (silent refresh; browser sign-in is unavailable) rather
   // than one captured earlier.
-  public async getSsoAccessToken(signal?: AbortSignal): Promise<AzureAccessToken> {
+  public async getSsoAccessToken(_signal?: AbortSignal): Promise<AzureAccessToken> {
     // localCache is shared by every AzureAuthService, so reload this connection's entry
     // in case another connection has initialised a different one since.
     await this.init(this.authId);
-    this.signal = signal;
     return await this.ssoAccessToken();
   }
 
   public async auth(authType: AzureAuthType, options: AuthOptions): Promise<AuthConfig> {
-    this.signal = options.signal;
     switch (authType) {
       case AzureAuthType.AccessToken:
         return await this.accessToken();
@@ -362,48 +338,11 @@ export class AzureAuthService {
     if (refreshToken) {
       return refreshToken;
     }
-    log.debug('Getting beekeeper cloud token');
-    const res = await axios.post(globals.azureCloudTokenUrl) as Response;
-
-    const beekeeperCloudToken = res.data?.cloud_token;
-    const authCodeUrlParams: msal.AuthorizationUrlRequest = {
-      scopes: globals.azureCloudScopes,
-      redirectUri: beekeeperCloudToken.fulfillment_url,
-      state: beekeeperCloudToken.id,
-      prompt: BksConfig.azure.ssoPrompt
-    };
-    const authUrl = await this.pca.getAuthCodeUrl(authCodeUrlParams);
-
-    log.debug('Getting auth code')
-
-    process.parentPort.postMessage({ type: 'openExternal', url: authUrl });
-
-    const result = await this.checkStatus(beekeeperCloudToken.url);
-    if (!result || result?.data?.cloud_token?.status !== 'fulfilled') {
-      throw new Error(`Looks like you didn't sign in on your browser. Please try again.`);
-    }
-    await axios.put(beekeeperCloudToken.url, { status: 'claimed' });
-
-    const params = result.data.cloud_token.params;
-    const code = params['code'];
-
-    if (code) {
-      const tokenRequest = {
-        code: code,
-        scopes: globals.azureCloudScopes,
-        redirectUri: beekeeperCloudToken.fulfillment_url,
-        state: beekeeperCloudToken.id
-      };
-
-      const tokenResponse = await this.pca.acquireTokenByCode(tokenRequest)
-
-      localCache.homeId = tokenResponse.account.homeAccountId;
-      localCache.name = tokenResponse.account.name;
-      localCache.save();
-      return toAzureAccessToken(tokenResponse);
-    }
-
-    throw new Error('No authorization code returned from sign-in. Please try again.');
+    // Interactive browser sign-in relied on Beekeeper Studio's cloud service as the
+    // OAuth redirect target, which ngecekdata does not use.
+    throw new Error(
+      'Azure AD SSO sign-in is not available in ngecekdata. Use Azure CLI or a service principal instead.'
+    );
   }
 
   public async signOut() {
@@ -441,21 +380,4 @@ export class AzureAuthService {
     return null;
   }
 
-  private async checkStatus(url: string): Promise<Response> {
-    this.checkAbortSignal();
-    const result = await axios.get(url) as Response;
-    if (result?.data?.cloud_token?.status !== 'fulfilled') {
-      await wait(2000);
-      return await this.checkStatus(url);
-    } else {
-      return result;
-    }
-  }
-
-  private checkAbortSignal() {
-    if (!this.signal) return;
-    if (this.signal.aborted) {
-      throw new Error("Aborted");
-    }
-  }
 }

@@ -1,11 +1,7 @@
 import { AppEvent } from "../../common/AppEvent"
 import rawLog from '@bksLogger'
-import { SmartLocalStorage } from '@/common/LocalStorage'
 import Noty from "noty";
 import { dispatchWindowClose } from '@/lib/windowListeners'
-import { DevLicenseState } from '@/lib/license'
-import { resetTrialFlow } from '@/lib/trial'
-import { clearLifetimeVersionNotice } from '@/lib/lifetimeVersion'
 
 const log = rawLog.scope("AppEventHandler")
 
@@ -21,7 +17,6 @@ export default class {
     window.main.on(AppEvent.reconnect, this.reconnect.bind(this))
     window.main.on(AppEvent.disconnect, this.disconnect.bind(this))
     window.main.on(AppEvent.beekeeperAdded, this.addBeekeeper.bind(this))
-    window.main.on(AppEvent.switchLicenseState, this.switchLicenseState.bind(this))
     window.main.on(AppEvent.simulatePlatform, this.simulatePlatform.bind(this))
     window.main.on(AppEvent.windowClose, this.windowClose.bind(this))
     this.forward(AppEvent.disconnect)
@@ -31,11 +26,7 @@ export default class {
     this.forward(AppEvent.togglePrimarySidebar)
     this.forward(AppEvent.toggleSecondarySidebar)
     this.forward(AppEvent.quickSearch)
-    this.forward(AppEvent.enterLicense)
-    this.forward(AppEvent.backupDatabase);
-    this.forward(AppEvent.restoreDatabase);
     this.forward(AppEvent.exportTables);
-    this.forward(AppEvent.upgradeModal)
     this.forward(AppEvent.promptSqlFilesImport)
     this.forward(AppEvent.promptConnectionFilesImport)
     this.forward(AppEvent.updatePin)
@@ -118,15 +109,4 @@ export default class {
     window.location.reload(true)
   }
 
-  async switchLicenseState(_event, state) {
-    await this.vueApp.$util.send('dev/switchLicenseState', { state })
-    // Forget the answers to the trial-ended and lifetime-version dialogs so
-    // they run again for the chosen state. Feature usage is kept unless
-    // starting over from a first install, so "trial expired" previews the
-    // dialog with real usage in it.
-    resetTrialFlow({ keepUsage: state !== DevLicenseState.firstInstall })
-    clearLifetimeVersionNotice()
-    SmartLocalStorage.setBool('expiredLicenseEventsEmitted', false)
-    window.location.reload(true)
-  }
 }

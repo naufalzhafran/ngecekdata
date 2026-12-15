@@ -1,5 +1,11 @@
 import _ from "lodash";
 
+/** The app's own version, with its release channel. */
+export interface BksVersion extends Version {
+  channel: 'stable' | 'beta' | 'alpha'
+  channelRelease?: number
+}
+
 export interface Version {
   major: number;
   minor: number;

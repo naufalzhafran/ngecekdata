@@ -1,7 +1,6 @@
 import { BksConfig } from "@/common/bksConfig/BksConfigProvider";
 import { PluginModule, type PluginModuleOptions } from "./PluginModule";
 import { RegistryConfig } from "@/services/plugin";
-import { LicenseKey } from "@/common/appdb/models/LicenseKey";
 import globals from "@/common/globals";
 
 
@@ -38,11 +37,7 @@ export class RegistryModule extends PluginModule {
 
   private async addAdditionalRegistries() {
     this.registries = [];
-    const license = await LicenseKey.getLicenseStatus();
-    // This is meant to be a Business only feature, we just can't check that here yet
-    // TODO (@day): business only
-    if (license.isUltimate &&
-      !this.options.config.pluginSystem.thirdPartyRegistriesDisabled &&
+    if (!this.options.config.pluginSystem.thirdPartyRegistriesDisabled &&
       this.options.config.pluginSystem?.registries) {
       const registries = Object.keys(this.options.config.pluginSystem.registries);
       for (const registry of registries) {

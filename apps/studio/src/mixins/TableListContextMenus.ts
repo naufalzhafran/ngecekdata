@@ -75,16 +75,6 @@ export default {
             this.trigger(AppEvent.beginExport, { table: item })
           }
         },
-        {
-          name: "Import from File",
-          class: disabled(dialect.disabledFeatures?.importFromFile, usedConfig.readOnlyMode),
-          title: disabledTitle(dialectName, 'Import', !!dialect.disabledFeatures?.importFromFile, usedConfig.readOnlyMode),
-          slug: 'import',
-          icon: this.isCommunity ? 'stars' : undefined,
-          handler: ({ item }) => {
-            this.trigger(AppEvent.beginImport, { table: item })
-          }
-        },
         divider,
         {
           name: "Copy Name",

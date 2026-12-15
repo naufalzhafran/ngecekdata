@@ -8,9 +8,7 @@ import { SavedConnection } from '@/common/appdb/models/saved_connection'
 import { ConnectionFolder } from '@/common/appdb/models/ConnectionFolder'
 import { UsedConnection } from '@/common/appdb/models/used_connection'
 import { UtilConnectionModule } from '@/store/modules/data/connection/UtilityConnectionModule'
-import { CloudConnectionModule } from '@/store/modules/data/connection/CloudConnectionModule'
 import { UtilUsedConnectionModule } from '@/store/modules/data/used_connection/UtilityUsedConnectionModule'
-import { ICloudSavedConnection } from '@/common/interfaces/IConnection'
 import { createConfig } from '@tests/vitest/integration/utils/config'
 
 Vue.use(Vuex)
@@ -143,69 +141,3 @@ describe('recent connections in a local workspace', () => {
   })
 })
 
-describe('recent connections in a cloud workspace', () => {
-  const CLOUD_WORKSPACE_ID = 1
-
-  function cloudConnection(id: number, name: string, connectionFolderId: number | null): ICloudSavedConnection {
-    return {
-      id,
-      name,
-      connectionFolderId,
-      workspaceId: CLOUD_WORKSPACE_ID,
-      connectionType: 'postgresql',
-      host: 'localhost',
-      port: 5432,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    } as ICloudSavedConnection
-  }
-
-  function buildStore(list: ReturnType<typeof vi.fn>, initialItems: ICloudSavedConnection[], usedConnectionIds: number[]) {
-    const module = _.cloneDeep(CloudConnectionModule)
-    return new Vuex.Store<any>({
-      state: { workspaceId: CLOUD_WORKSPACE_ID },
-      getters: {
-        cloudClient: () => ({ connections: { list } }),
-      },
-      modules: {
-        'data/connections': {
-          ...module,
-          state: {
-            ...(module.state as any),
-            items: initialItems,
-            linkedSavedConnectionIds: [],
-          },
-        },
-        'data/usedconnections': {
-          namespaced: true,
-          getters: {
-            orderedUsedConfigs: () => usedConnectionIds.map((connectionId) => ({ connectionId })),
-          },
-        },
-      },
-    })
-  }
-
-  it('loads the missing linked connection without dropping the ones already loaded', async () => {
-    const expanded = [cloudConnection(1, 'Team DB', 10), cloudConnection(2, 'Staging', 10)]
-    const recent = cloudConnection(3, 'Azure Postgres', 20)
-    const list = vi.fn().mockResolvedValue([recent])
-
-    const store = buildStore(list, expanded, [3])
-    await store.dispatch('data/connections/loadLinkedSavedConnections')
-
-    expect(list).toHaveBeenCalledTimes(1)
-    expect(list.mock.calls[0][1].params).toEqual({ ids: [3] })
-    // The cloud `load` replaces everything unless it's scoped with replaceIf.
-    expect(store.state['data/connections'].items.map((c: any) => c.id).sort()).toEqual([1, 2, 3])
-  })
-
-  it('does not fetch when every linked connection is already loaded', async () => {
-    const list = vi.fn().mockResolvedValue([])
-    const store = buildStore(list, [cloudConnection(1, 'Team DB', 10)], [1])
-
-    await store.dispatch('data/connections/loadLinkedSavedConnections')
-
-    expect(list).not.toHaveBeenCalled()
-  })
-})

@@ -67,7 +67,7 @@
                   {{ friendlyConnectionType }}
                 </button>
               </div>
-              <div v-if="config.connectionType && !shouldUpsell">
+              <div v-if="config.connectionType && !unsupportedType">
                 <!-- INDIVIDUAL DB CONFIGS -->
                 <postgres-form
                   v-if="config.connectionType === 'cockroachdb'"
@@ -118,87 +118,15 @@
                   :testing="testing"
                   :disabled="editingDisabled"
                 />
-                <firebird-form
-                  v-else-if="config.connectionType === 'firebird' && isUltimate"
-                  :config="config"
-                  :testing="testing"
-                  :disabled="editingDisabled"
-                />
-                <oracle-form
-                  v-if="config.connectionType === 'oracle' && isUltimate"
-                  :config="config"
-                  :testing="testing"
-                  :disabled="editingDisabled"
-                />
-                <cassandra-form
-                  v-if="['cassandra', 'scylladb'].includes(config.connectionType) && isUltimate"
-                  :config="config"
-                  :testing="testing"
-                  :disabled="editingDisabled"
-                />
-                <click-house-form
-                  v-else-if="config.connectionType === 'clickhouse' && isUltimate"
-                  :config="config"
-                  :testing="testing"
-                  :disabled="editingDisabled"
-                />
-                <trino-form
-                  v-else-if="config.connectionType === 'trino' && isUltimate"
-                  :config="config"
-                  :testing="testing"
-                  :disabled="editingDisabled"
-                />
-                <lib-sql-form
-                  v-else-if="config.connectionType === 'libsql' && isUltimate"
-                  :config="config"
-                  :testing="testing"
-                  :disabled="editingDisabled"
-                />
-                <mongo-db-form
-                  v-else-if="config.connectionType === 'mongodb' && isUltimate"
-                  :config="config"
-                  :testing="testing"
-                  :disabled="editingDisabled"
-                />
-                <duck-db-form
-                  v-else-if="config.connectionType === 'duckdb' && isUltimate"
-                  :config="config"
-                  :testing="testing"
-                  :disabled="editingDisabled"
-                />
-                <sql-anywhere-form
-                  v-else-if="config.connectionType === 'sqlanywhere' && isUltimate"
-                  :config="config"
-                  :testing="testing"
-                  :disabled="editingDisabled"
-                />
-                <surreal-db-form
-                  v-else-if="config.connectionType === 'surrealdb' && isUltimate"
-                  :config="config"
-                  :testing="testing"
-                  :disabled="editingDisabled"
-                />
                 <redis-form
                   v-else-if="config.connectionType === 'redis'"
                   :config="config"
                   :testing="testing"
                   :disabled="editingDisabled"
                 />
-                <dynamo-db-form
-                  v-else-if="config.connectionType === 'dynamodb' && isUltimate"
-                  :config="config"
-                  :testing="testing"
-                  :disabled="editingDisabled"
-                />
-                <snowflake-form
-                  v-else-if="config.connectionType === 'snowflake' && isUltimate"
-                  :config="config"
-                  :testing="testing"
-                  :disabled="editingDisabled"
-                />
 
                 <!-- Set the database up in read only mode (or not, your choice) -->
-                <div class="form-group" v-if="!shouldUpsell">
+                <div class="form-group" v-if="!unsupportedType">
                   <label class="checkbox-group" for="readOnlyMode">
                     <input
                       :disabled="editingDisabled"
@@ -212,7 +140,7 @@
                   </label>
                 </div>
                 <!-- TEST AND CONNECT -->
-                <div v-if="!shouldUpsell" class="test-connect row flex-middle">
+                <div v-if="!unsupportedType" class="test-connect row flex-middle">
                   <span class="expand" />
                   <div class="btn-group">
                     <button
@@ -245,7 +173,7 @@
                   </div>
                 </div>
                 <SaveConnectionForm
-                  v-if="!shouldUpsell"
+                  v-if="!unsupportedType"
                   :config="config"
                   :folders="connectionFolders"
                   :disabled="editingDisabled"
@@ -254,20 +182,13 @@
               </div>
             </form>
           </div>
-          <upgrade-panel
-            v-if="shouldUpsell"
-            :feature-name="friendlyConnectionType"
-            connection
-            standalone
-            class="connection-upgrade-panel"
-          />
-          <template v-if="!config.connectionType">
-            <connection-upsell-card v-if="!isUltimate || isTrial" />
-            <div class="pitch" v-else>
-              🌟 <strong>Make Your Own Plugins!</strong> - Add your own functionality to the app and share it with the community!
-              <a href="https://www.beekeeperstudio.io/features/plugins">Learn more</a>
+          <div v-if="unsupportedType" class="alert alert-warning unsupported-connection-type">
+            <i class="material-icons">info</i>
+            <div>
+              ngecekdata does not support {{ friendlyConnectionType }} connections.
+              It only ships open source (GPL) database drivers.
             </div>
-          </template>
+          </div>
         </div>
 
         <small class="app-version">
@@ -290,19 +211,7 @@ import SqliteForm from './connection/SqliteForm.vue'
 import SqlServerForm from './connection/SqlServerForm.vue'
 import SaveConnectionForm from './connection/SaveConnectionForm.vue'
 import BigQueryForm from './connection/BigQueryForm.vue'
-import FirebirdForm from './connection/FirebirdForm.vue'
-import ClickHouseForm from './connection/ClickHouseForm.vue'
-import LibSQLForm from './connection/LibSQLForm.vue'
-import CassandraForm from './connection/CassandraForm.vue'
-import OracleForm from './connection/OracleForm.vue'
-import MongoDbForm from './connection/MongoDBForm.vue'
-import DuckDbForm from './connection/DuckDBForm.vue'
-import SqlAnywhereForm from './connection/SqlAnywhereForm.vue'
-import TrinoForm from './connection/TrinoForm.vue'
-import SurrealDbForm from './connection/SurrealDBForm.vue'
 import RedisForm from './connection/RedisForm.vue'
-import DynamoDbForm from './connection/DynamoDBForm.vue'
-import SnowflakeForm from './connection/SnowflakeForm.vue'
 import Split from 'split.js'
 import ImportButton from './connection/ImportButton.vue'
 import LoadingSSOModal from '@/components/common/modals/LoadingSSOModal.vue'
@@ -314,11 +223,9 @@ import { dialectFor } from '@shared/lib/dialects/models'
 import { escapeHtml } from '@shared/lib/tabulator'
 import { findClient } from '@/lib/db/clients'
 import { AzureAuthType } from '@/lib/db/types'
-import UpgradePanel from '@/components/upsell/UpgradePanel.vue'
-import ConnectionUpsellCard from '@/components/upsell/ConnectionUpsellCard.vue'
 import Vue from 'vue'
 import { AppEvent } from '@/common/AppEvent'
-import { isUltimateType } from '@/common/interfaces/IConnection'
+import { SupportedConnectionTypeValues } from '@/lib/db/types'
 import { SmartLocalStorage } from '@/common/LocalStorage'
 import ContentPlaceholderHeading from '@/components/common/loading/ContentPlaceholderHeading.vue'
 import { FriendlyErrorHelper } from '@/frontend/utils/FriendlyErrorHelper'
@@ -329,7 +236,7 @@ const log = rawLog.scope('ConnectionInterface')
 // import ImportUrlForm from './connection/ImportUrlForm';
 
 export default Vue.extend({
-  components: { ConnectionSidebar, MysqlForm, BedrockForm, PostgresForm, RedshiftForm, CassandraForm, Sidebar, SqliteForm, SqlServerForm, SaveConnectionForm, ImportButton, ErrorAlert, OracleForm, BigQueryForm, FirebirdForm, UpgradePanel, ConnectionUpsellCard, LibSqlForm: LibSQLForm, LoadingSsoModal: LoadingSSOModal, ClickHouseForm, TrinoForm, MongoDbForm, DuckDbForm, SqlAnywhereForm, RedisForm, DynamoDbForm, ContentPlaceholderHeading, SurrealDbForm, PrivacyBanner, SnowflakeForm,
+  components: { ConnectionSidebar, MysqlForm, BedrockForm, PostgresForm, RedshiftForm, Sidebar, SqliteForm, SqlServerForm, SaveConnectionForm, ImportButton, ErrorAlert, BigQueryForm, LoadingSsoModal: LoadingSSOModal, RedisForm, ContentPlaceholderHeading, PrivacyBanner,
     DatabaseIcon,
   },
 
@@ -356,8 +263,7 @@ export default Vue.extend({
     ...mapState(['username']),
     ...mapState('data/connections', { 'connections': 'items' }),
     ...mapState('data/connectionFolders', { connectionFolders: 'items' }),
-    ...mapGetters(['isUltimate', 'isCloud']),
-    ...mapGetters('licenses', ['isTrial', 'trialLicense']),
+    ...mapGetters(['isCloud']),
     ...mapGetters({
       privacyMode: 'settings/privacyMode'
     }),
@@ -367,21 +273,16 @@ export default Vue.extend({
       }
       return !this.config.canWrite;
     },
-    communityConnectionTypes() {
-      return this.$config.defaults.connectionTypes.filter((ct) => !isUltimateType(ct.value))
-    },
-    ultimateConnectionTypes() {
-      return this.$config.defaults.connectionTypes.filter((ct) => isUltimateType(ct.value)).map((ct) => ({ ...ct, name: `${ct.name}*`}))
-    },
     connectionTypes() {
       return this.$config.defaults.connectionTypes
     },
     friendlyConnectionType() {
-      return this.$config.defaults.connectionTypes.find((ct) => ct.value === this.config?.connectionType)?.name ?? "Premium"
+      return this.$config.defaults.connectionTypes.find((ct) => ct.value === this.config?.connectionType)?.name ?? this.config?.connectionType
     },
-    shouldUpsell() {
-      if (this.isUltimate) return false
-      return isUltimateType(this.config.connectionType)
+    /** A saved connection for an engine ngecekdata has no driver for. */
+    unsupportedType() {
+      const type = this.config?.connectionType
+      return !!type && !SupportedConnectionTypeValues.includes(type)
     },
     isNewConnection() {
       return _.isNil(this.config) || _.isNil(this.config.id);
@@ -595,7 +496,7 @@ export default Vue.extend({
       if (this.connecting) {
         return
       }
-      if (!this.isUltimate && isUltimateType(this.config.connectionType)) {
+      if (this.unsupportedType) {
         return
       }
 
@@ -621,7 +522,7 @@ export default Vue.extend({
       await this.submit()
     },
     async testConnection() {
-      if (!this.isUltimate && isUltimateType(this.config.connectionType)) {
+      if (this.unsupportedType) {
         return
       }
 

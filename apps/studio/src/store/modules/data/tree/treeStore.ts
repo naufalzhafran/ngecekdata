@@ -15,7 +15,7 @@
  *     ...mutationsFor<ICloudSavedConnection>({}),
  *   },
  *   actions: {
- *     ...actionsFor<ICloudSavedConnection>("connections", {}),
+ *     ...utilActionsFor<ICloudSavedConnection>("connections", {}),
  *     ...treeActions<ICloudSavedConnection>({ plural: "connectionFolderIds", singular: "connectionFolderId" }),
  *   },
  * }

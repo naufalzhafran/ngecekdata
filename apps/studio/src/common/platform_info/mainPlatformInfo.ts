@@ -3,7 +3,7 @@ import _ from 'lodash'
 import { existsSync } from 'fs'
 import { resolve, join } from 'path'
 import { IPlatformInfo } from '../IPlatformInfo'
-import { BksVersion } from '@/lib/license'
+import { BksVersion } from '@/common/version'
 import { isMsiInstall } from '@/common/msiInstall'
 
 
@@ -134,15 +134,11 @@ export function mainPlatformInfo(): IPlatformInfo {
     updatesDisabled,
     appVersion,
     parsedAppVersion,
-    // cloudUrl: isDevEnv ? 'https://staging.beekeeperstudio.io' : 'https://app.beekeeperstudio.io',
-    // cloudUrl: 'https://app.beekeeperstudio.io',
     locale,
     // Resolved here once so main, utility, and renderer all read the same
     // value: main consumes platformInfo directly, utility receives it as a
     // JSON env var when forked, renderer fetches it over IPC.
     logLevel: resolveLevel(p.env, isDevEnv),
-
-    cloudUrl: isDevEnv ? 'http://localhost:3000' : 'https://app.beekeeperstudio.io'
   }
 }
 

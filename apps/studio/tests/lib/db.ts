@@ -15,12 +15,11 @@ import { SqlGenerator } from '@shared/lib/sql/SqlGenerator'
 import { Client_DuckDB } from '@shared/lib/knex-duckdb'
 import { IDbConnectionPublicServer } from './db/serverTypes'
 // TODO (@day): this may need to be moved uggh
-import { createServer } from '@commercial/backend/lib/db/server'
+import { createServer } from '@/backend/lib/db/server'
 import fs from 'fs'
 import path from 'path'
 import Papa from 'papaparse'
 import { FirebirdData } from '@/shared/lib/dialects/firebird'
-import { LicenseKey } from '@/common/appdb/models/LicenseKey'
 import { TestOrmConnection } from './TestOrmConnection'
 import { buffer as b, uint8 as u } from '@tests/utils'
 import Client_Oracledb from '@shared/lib/knex-oracledb'
@@ -251,7 +250,6 @@ export class DBTestUtil {
 
   async connect() {
     await TestOrmConnection.connect()
-    await LicenseKey.createTrialLicense()
     await this.connection.connect()
     if (this.options.singleClient) {
       this.knex = this.connection.knex
