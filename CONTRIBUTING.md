@@ -1,10 +1,8 @@
 ## Contributing Guidelines
 
-Last updated: Feb 27 2022
-
 We welcome community contributions! If you're thinking of contributing, thank you!
 
-We ask that all contributors abide by our [code of conduct](https://github.com/beekeeper-studio/beekeeper-studio/blob/master/code_of_conduct.md)
+We ask that all contributors abide by our [code of conduct](./code_of_conduct.md).
 
 
 ### Opening Issues
@@ -69,22 +67,11 @@ For inputs that should be masked in privacy mode, use the `MaskedInput` componen
 
 ### Legal
 
-All contributions to this repository are made under the [MIT License](https://opensource.org/licenses/MIT).
+ngecekdata is licensed under the GNU General Public License, version 3 or
+(at your option) any later version. By opening a pull request you agree that
+your contribution is licensed under those same terms. You keep the copyright
+to your contribution.
 
-#### What this means practically
-
-If you make a PR, the PR code is licensed as MIT. As soon as I copy (merge) the code into this repository it is then made available under the GPLv3 as part of Beekeeper Studio. The code is still copyright to you, and your original MIT license still applies to the code in your PR. The MIT license requires that I maintain the copyright notice, which is made available below.
-
-#### Why do it this way
-
-Practically speaking, we need to have the ability to change the Beekeeper Studio license in the future if we need to, by providing your contributions under the MIT license, we can do so without requiring that all contributors sign a [CLA](https://en.wikipedia.org/wiki/Contributor_License_Agreement) or hand over their copyright to us. This is a pretty common way to manage contributions for a large-ish open source project, so it should be totally fine for 99% of contributors.
-
-#### MIT License for Contributions
-
-Copyright 2022 Code Contributor (whoever you are)
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+Only contribute code you wrote yourself or that is under a GPLv3-compatible
+license. In particular, do not copy code from Beekeeper Studio's
+`src-commercial` directory or any other commercially licensed source.

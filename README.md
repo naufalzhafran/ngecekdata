@@ -1,26 +1,39 @@
 # ngecekdata
 
-**ngecekdata** is a SQL editor and database manager for Mac, Windows and Linux.
+**ngecekdata** is a free, open source SQL editor and database manager for
+Mac, Windows and Linux, licensed under the GPLv3.
 
-> ngecekdata is an independent, community fork of
-> [Beekeeper Studio](https://github.com/beekeeper-studio/beekeeper-studio)
-> Community Edition. It is **not** affiliated with or endorsed by
-> Beekeeper Studio, Inc. "Beekeeper Studio" and its logos are trademarks
-> of Beekeeper Studio, Inc. and are used here only to credit the original
-> project.
+> ngecekdata is based on the open source (GPLv3) Community Edition of
+> [Beekeeper Studio](https://github.com/beekeeper-studio/beekeeper-studio).
+> It is an independent project, **not** affiliated with or endorsed by
+> Beekeeper Studio, Inc. "Beekeeper Studio" and its logos are trademarks of
+> Beekeeper Studio, Inc. and are used here only to credit the original project.
 
-## What's different from Beekeeper Studio
+## Supported databases
 
-- Renamed to ngecekdata, with its own app ID, data folder and update channel,
-  so it can be installed next to Beekeeper Studio without the two sharing
-  settings or updating over each other.
-- Linux `.deb` and `.rpm` packages no longer add Beekeeper Studio's package
-  repository to your system.
+MySQL, MariaDB, TiDB, StarRocks, PostgreSQL, CockroachDB, Amazon Redshift,
+Greengage, SQLite, SQL Server, Google BigQuery, Redis and Amazon Bedrock.
 
-Everything else follows upstream. The fork is kept in sync with
-[beekeeper-studio/beekeeper-studio](https://github.com/beekeeper-studio/beekeeper-studio).
+## How it differs from Beekeeper Studio
 
-## Running it locally
+- **Open source only.** ngecekdata contains no code from Beekeeper Studio's
+  commercially licensed `src-commercial` directory. The app's startup and
+  connection core were rebuilt from the GPL versions of those files.
+- **No paid tiers, license keys, trials or upgrade prompts.** Every feature in
+  the app is available to everyone.
+- **No connection to Beekeeper Studio's servers.** There are no cloud
+  workspaces or account sign-in, no automatic updates, and plugin listings
+  are read straight from GitHub.
+- **Not included:** drivers for databases whose Beekeeper Studio support is
+  commercial (Oracle, MongoDB, Cassandra, ScyllaDB, ClickHouse, DuckDB,
+  DynamoDB, Firebird, LibSQL, SQL Anywhere, SurrealDB, Trino, Snowflake),
+  importing data from files into tables, database backup and restore, and
+  Azure AD SSO browser sign-in (Azure CLI and service principal sign-in
+  still work).
+- Its own app ID and data folder, so it can be installed next to Beekeeper
+  Studio without the two sharing settings.
+
+## Building and running it
 
 We use [mise](https://mise.jdx.dev/) to manage tool versions.
 
@@ -31,33 +44,29 @@ cd ngecekdata/
 mise install   # installs the right Node and pnpm versions
 pnpm install   # installs dependencies
 
-pnpm run bks:dev   # starts the app
+pnpm run bks:dev     # starts the app in development mode
+pnpm run bks:build   # builds installers for your OS into apps/studio/dist_electron
 ```
 
-All app code lives in `apps/studio`. See upstream's
-[README](https://github.com/beekeeper-studio/beekeeper-studio#readme) and
-[docs](https://docs.beekeeperstudio.io) for more detail on the codebase.
+All app code lives in `apps/studio`. Run the unit tests with
+`pnpm run test:unit`.
 
-## Staying in sync with upstream
+There are no prebuilt downloads yet: build the app yourself with the steps
+above.
 
-```bash
-git remote add upstream https://github.com/beekeeper-studio/beekeeper-studio.git   # once
-git fetch upstream
-git merge upstream/master
-```
+## Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](./CONTRIBUTING.md)
+and our [code of conduct](./code_of_conduct.md). To report a security problem,
+see [SECURITY.md](./SECURITY.md).
 
 ## License
 
-ngecekdata is licensed under the **GNU General Public License v3**, the same
-license as Beekeeper Studio Community Edition. See [LICENSE.md](./LICENSE.md).
+ngecekdata is licensed under the **GNU General Public License v3 or later**.
+See [LICENSE.md](./LICENSE.md).
 
 - Original work: Copyright (C) 2020-present Beekeeper Studio, Inc.
 - Modifications: Copyright (C) 2026-present ngecekdata contributors.
-
-**Commercial code:** files in `apps/studio/src-commercial` are *not* GPL. They
-are under Beekeeper Studio's commercial license (see
-[LICENSE-COMMERCIAL.md](./LICENSE-COMMERCIAL.md)) and must not be
-redistributed as part of ngecekdata.
 
 Third party assets bundled with the app, such as the database icons, are
 credited in [ATTRIBUTIONS.md](./ATTRIBUTIONS.md).

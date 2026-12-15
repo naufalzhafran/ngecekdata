@@ -11,9 +11,9 @@ const rpmFpmOptions = [
   "--rpm-rpmbuild-define=_build_id_links none"
 ]
 
-// FIXME: Get a new certificate with a subject line that is a valid AppX publisher
-// support request open to digicert currently (Feb 2025)
-const certSubject = 'SERIALNUMBER=803010247, C=US, ST=Texas, L=Dallas, O="Rathbone Labs, LLC", CN="Rathbone Labs, LLC"'
+// AppX publisher. Must match the subject of whatever certificate signs the
+// package, if you add one.
+const certSubject = 'CN=ngecekdata contributors'
 const bksAiShellPath = path.dirname(require.resolve('@beekeeperstudio/bks-ai-shell/package.json'));
 const bksErDiagramPath = path.dirname(require.resolve('@beekeeperstudio/bks-er-diagram/package.json'));
 
@@ -42,7 +42,9 @@ module.exports = {
   releaseInfo: {
     releaseNotesFile: "build/release-notes.md"
   },
-  generateUpdatesFilesForAllChannels: true,
+  // ngecekdata is built locally: nothing is uploaded anywhere and the app has
+  // no auto-updater, so no publish targets or update files are generated.
+  publish: null,
   directories: {
     output: "dist_electron"
   },
@@ -180,20 +182,20 @@ module.exports = {
     icon: './public/icons/mac/bk-icon.icns',
     category: "public.app-category.developer-tools",
     "hardenedRuntime": true,
-    notarize: true,
-    publish: ['github']
+    // Notarizes only when Apple credentials are set (see electron-builder's
+    // docs for APPLE_ID / APPLE_APP_SPECIFIC_PASSWORD / APPLE_TEAM_ID).
+    notarize: !!process.env.APPLE_TEAM_ID,
   },
   linux: {
     executableName: "ngecekdata",
     icon: './public/icons/png/',
     category: "Development",
+    // These two build without extra tools. 'rpm', 'pacman', 'flatpak' and
+    // 'snap' are configured below too; add them here if you have rpmbuild,
+    // bsdtar, flatpak-builder or LXD installed.
     target: [
-      'snap',
       'deb',
       'appImage',
-      'rpm',
-      'flatpak',
-      'pacman'
     ],
     // Align the installed .desktop filename with the WM_CLASS Electron reports at
     // runtime (derived from desktopName in package.json) so desktop environments
@@ -205,15 +207,11 @@ module.exports = {
         'StartupWMClass': 'ngecekdata',
       }
     },
-    publish: ['github']
   },
   pacman: {
     depends: ["c-ares", "ffmpeg", "gtk3", "llhttp", "libevent", "libvpx", "libxslt", "libxss", "minizip", "nss", "re2", "snappy", "libnotify", "libappindicator-gtk3"]
   },
   deb: {
-    publish: [
-      'github'
-    ],
     fpm: fpmOptions,
     // when we upgrade Electron we need to check these
     depends: ["libgtk-3-0", "libnotify4", "libnss3", "libxss1", "libxtst6", "xdg-utils", "libatspi2.0-0", "libuuid1", "libsecret-1-0", "gnupg"]
@@ -235,21 +233,12 @@ module.exports = {
     ]
   },
   rpm: {
-    publish: [ 'github' ],
     fpm: rpmFpmOptions,
   },
   snapcraft: {
     base: 'core24',
-    // Only attach the built .snap to the GitHub release here. Pushing to the
-    // snap store is done as a separate final step (see publish_snapcraft in
-    // studio-publish.yml) so it can be retried without rebuilding when
-    // credentials are stale or the store is unavailable.
-    publish: [
-      'github'
-    ],
     core24: {
-      // Build the core24 snap in an isolated LXD container. CI provisions LXD
-      // via canonical/setup-lxd on every Linux runner.
+      // Build the core24 snap in an isolated LXD container (needs LXD installed).
       useLXD: true,
       environment: {
         "ELECTRON_SNAP": "true"
@@ -283,7 +272,6 @@ module.exports = {
     icon: './public/icons/png/512x512.png',
     // FIXME: Add AppX/MSIX build back in once certificate issues resolved
     target: ['nsis', 'portable', 'msi'],
-    publish: ['github'],
     signtoolOptions: {
       sign: "./build/win/sign.js",
     },
@@ -295,7 +283,6 @@ module.exports = {
   nsis: {
     oneClick: false,
     include: './build/win/msvc-redist.nsh',
-    // Uploaded to GitHub as Beekeeper-Studio-Setup-X.Y.Z(-arm64).exe
     "artifactName": "${productName} Setup ${version}" + windowsArchSuffix + ".${ext}",
   },
   // Enterprise package for IT administrators (Intune, SCCM, Group Policy).
@@ -306,7 +293,7 @@ module.exports = {
     perMachine: true,
     // Never change this. It ties every release together so Windows Installer
     // treats a new MSI as an upgrade instead of a separate product.
-    upgradeCode: "D5B3EEEB-1754-55D1-A12B-C0245BF59784",
+    upgradeCode: "93D275CA-0EDF-4F53-94A4-F308EE1B4036",
     runAfterFinish: false,
     createDesktopShortcut: false,
     // Skips WiX ICE validation (-sval). ICE runs through the Windows Installer

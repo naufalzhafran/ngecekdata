@@ -5,6 +5,7 @@
   "private": true,
   "desktopName": "ngecekdata.desktop",
   "description": "An easy-to use SQL query editor and database UI for Mac, Windows, and Linux",
+  "license": "GPL-3.0-or-later",
   "author": {
     "name": "ngecekdata contributors (based on Beekeeper Studio by Beekeeper Studio, Inc.)",
     "url": "https://github.com/naufalzhafran/ngecekdata"
@@ -23,7 +24,7 @@
     "test:e2e": "cross-env TEST_MODE=1 pnpm playwright test --config=playwright.config.ts",
     "test:e2e:ci": "cross-env TEST_MODE=1 pnpm playwright test --config=playwright.ci.config.ts",
     "test:e2e:smoke": "cross-env TEST_MODE=1 pnpm playwright test --config=playwright.smoke.config.ts",
-    "lint": "eslint src src-commercial tests --ext .ts,.tsx,.vue,.js",
+    "lint": "eslint src tests --ext .ts,.tsx,.vue,.js",
     "electron:build": "pnpm build && pnpm electron-builder --config ./electron-builder-config.js",
     "electron:serve": "pnpm build:deps && concurrently --kill-others-on-fail -c blue,green -n esbuild,vite \"pnpm dev:esbuild\" \"pnpm dev:vite\"",
     "config:build": "CLI_MODE=1 tsx ./src/config/typesGenerator.ts",

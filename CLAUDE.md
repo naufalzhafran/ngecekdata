@@ -4,7 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Beekeeper Studio is a cross-platform SQL editor and database manager built with Electron, Vue.js 2, and TypeScript. It supports 15+ databases and offers both community (GPLv3) and paid editions.
+ngecekdata is a cross-platform SQL editor and database manager built with Electron, Vue.js 2, and TypeScript. It is based on the GPLv3 Community Edition of Beekeeper Studio, supports 13 databases, and is entirely open source: no paid features, license checks or cloud services.
+
+**Never copy code from Beekeeper Studio's `src-commercial` directory** (commercially licensed). Work only from GPL code.
 
 ## Architecture
 
@@ -20,11 +22,12 @@ Beekeeper Studio is a cross-platform SQL editor and database manager built with 
 - **Styling**: SCSS with multiple themes
 
 ### Key Entry Points
-All entrypoints are listed under src-commercial/entrypoints
-- **Main Process**: `src-commercial/entrypoints/main.ts` (Electron main)
-- **Renderer Process**: `src-commercial/entrypoints/renderer.ts` & `src/App.vue` (Vue application)
-- **Preload Script**: `src-commercial/entrypoints/preload.ts`
-- **Utility Process*: `src-commercial/entrypoints/utility.ts`
+All entrypoints are under `apps/studio/src/entrypoints`
+- **Main Process**: `src/entrypoints/main.ts` (Electron main)
+- **Renderer Process**: `src/entrypoints/renderer.ts` & `src/App.vue` (Vue application)
+- **Preload Script**: `src/entrypoints/preload.ts`
+- **Utility Process**: `src/entrypoints/utility.ts`
+- Utility-process handlers are collected in `src/backend/handlers/index.ts`; database clients are created in `src/backend/lib/db/client.ts`
 
 ### Core Interfaces
 - **ConnectionInterface** - Database connection screen
@@ -104,7 +107,6 @@ lib/                # Core business logic
 ├── db/            # Database clients and connection logic
 ├── editor/        # Text editor functionality (CodeMirror)
 ├── export/        # Data export functionality
-├── cloud/         # Cloud/workspace features
 └── ...
 
 background/         # Electron main process code
@@ -115,15 +117,13 @@ assets/            # Styles, fonts, images
 ```
 
 ### Database Client Architecture
-- Supports 15+ database types through unified client interface
+- Supports 13 database types through a unified client interface (the list is `SupportedConnectionTypeValues` in `src/lib/db/types.ts`, kept in sync with `src/backend/lib/db/client.ts`)
 - Database-specific clients in `src/lib/db/`
 - Connection pooling and SSH tunneling support
 - TypeORM used for app's internal SQLite database
 
 ### License Model
-- Community features: GPLv3 license
-- Paid features: Commercial EULA (code in `src-commercial/`)
-- Both editions share the same codebase
+- Everything is GPL-3.0-or-later. There are no paid features: the `licenses` store module is a stub that reports every feature as available.
 
 ### Plugin System
 - Extensible architecture for third-party plugins
@@ -173,11 +173,6 @@ Check a UI change in the real app, not only in unit tests:
   `app.evaluate(({ clipboard }) => clipboard.readText())`.
 - **Downloads** ("Download as ..."): in the main process, add a `will-download`
   listener on `session.defaultSession` that calls `item.setSavePath(...)`.
-- **Paid features** (Query to File, export, JSON sidebar, ...): click
-  **Start free trial** in any upgrade prompt, e.g. the one Run ▸ "Run All to
-  File" opens in the free version. The trial is local, with no network call. It
-  persists in the app's data across launches, and the title bar then reads
-  "Free Trial (14 days left)".
 - **Export modal**: its Output Directory opens a native dialog. Set
   `localStorage['export/directory']` to the folder you want before opening the
   modal, and it starts there.
@@ -208,7 +203,6 @@ Examples:
 
 ```typescript
 "@" -> "./src"
-"@commercial" -> "./src-commercial"
 "@shared" -> "./src/shared"
 "assets" -> "./src/assets"
 "@bksLogger" -> resolved per-build:
@@ -299,18 +293,3 @@ English is the primary language. To find all files needing translation for a new
 
 Example: If you find `docs/user_guide/security.md`, create `docs/user_guide/security.es.md` for Spanish.
 
-### README Translations
-
-The main `README.md` has translations in the repo root using the pattern `README-{locale}.md` or `README.{locale}.md`:
-- `README.md` - English (primary)
-- `README-es.md` - Spanish
-- `README.pt-br.md` - Portuguese (Brazil)
-
-When adding a new README translation:
-1. Create `README-{locale}.md` in the repo root
-2. Add a link to it in the translation line at the top of `README.md`
-
-The first line of `README.md` links to all translations using the format:
-```markdown
-🌐 [ES](README-es.md) | [PT-BR](README.pt-br.md)
-```
