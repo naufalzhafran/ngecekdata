@@ -12,7 +12,7 @@
           </div>
           <div class="driver-dep-license-body">
             <p>
-              Beekeeper Studio will download
+              ngecekdata will download
               <strong>{{ depName }}</strong>
               <template v-if="version">
                 v{{ version }}

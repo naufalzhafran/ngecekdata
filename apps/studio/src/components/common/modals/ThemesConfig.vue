@@ -182,7 +182,7 @@
       </control-row>
       <control-row
         title="Community Themes"
-        description="Community themes are developed and maintained by independent third parties, not by Beekeeper Studio. Use at your own risk."
+        description="Community themes are developed and maintained by independent third parties, not by ngecekdata. Use at your own risk."
       >
         <x-switch
           @click.prevent="communityEnabled = !communityEnabled"

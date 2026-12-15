@@ -19,14 +19,14 @@
     <div v-else-if="!snapshot.loadable" class="plugin-status">
       <p>
         Plugin "{{ snapshot.manifest.name }}" isn’t compatible with this version
-        of Beekeeper Studio. It requires version
+        of ngecekdata. It requires version
         {{ snapshot.manifest.minAppVersion }} or newer.
       </p>
 
       <p>To fix this:</p>
 
       <ol>
-        <li>Upgrade your Beekeeper Studio.</li>
+        <li>Upgrade your ngecekdata.</li>
         <li>
           Or install an older plugin version manually (see
           <a

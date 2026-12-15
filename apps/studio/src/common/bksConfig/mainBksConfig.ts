@@ -171,14 +171,14 @@ export function loadConfig(file: ConfigFileName, preserveComments: boolean = fal
     let systemConfigPath: string;
     switch (platformInfo.platform) {
       case "mac":
-        systemConfigPath = "/Library/Application Support/beekeeper-studio";
+        systemConfigPath = "/Library/Application Support/ngecekdata";
       break;
       case "linux":
-        systemConfigPath = "/etc/beekeeper-studio";
+        systemConfigPath = "/etc/ngecekdata";
       break;
       case "windows": {
         const programData = process.env.ProgramData || "C:\\ProgramData";
-        systemConfigPath = path.join(programData, "beekeeper-studio");
+        systemConfigPath = path.join(programData, "ngecekdata");
         break;
       }
     }
@@ -248,8 +248,8 @@ export function userConfigPath(): string {
   return path.join(resolveConfigDir(), userConfigFileName());
 }
 
-export const USER_CONFIG_TEMPLATE = `; Beekeeper Studio user configuration
-; Settings here override the defaults. Restart Beekeeper Studio after saving.
+export const USER_CONFIG_TEMPLATE = `; ngecekdata user configuration
+; Settings here override the defaults. Restart ngecekdata after saving.
 ; Reference: https://docs.beekeeperstudio.io/user_guide/configuration/
 `;
 

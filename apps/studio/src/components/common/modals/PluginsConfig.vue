@@ -163,7 +163,7 @@
       <control-row
         title="Community Plugins"
         :highlighted="highlightOptIn"
-        description="Community plugins are developed and maintained by independent third parties, not by Beekeeper Studio. Use at your own risk."
+        description="Community plugins are developed and maintained by independent third parties, not by ngecekdata. Use at your own risk."
       >
         <x-switch
           @click.prevent="communityEnabled = !communityEnabled"
@@ -297,7 +297,7 @@ export default Vue.extend({
           // do we only want to do this the first time they enable?
           const title = `Enable Community Plugins?`;
           const confirmation = `By enabling community plugins, you acknowledge that you understand ` +
-          `that Beekeeper Studio does not review, test, endorse, or warrant community plugins, ` +
+          `that ngecekdata does not review, test, endorse, or warrant community plugins, ` +
           `and any use of them is at your own risk.`;
           if (!(await this.$confirm(title, confirmation, { confirmLabel: 'Enable', variant: "danger" }))) {
             return;
@@ -354,7 +354,7 @@ export default Vue.extend({
     pluginManagerStatus: {
       async handler() {
         if (this.pluginManagerStatus === "failed-to-initialize") {
-          this.errors = ["Plugin system was not initialized properly. Please restart Beekeeper Studio to continue using plugins or report this issue."]
+          this.errors = ["Plugin system was not initialized properly. Please restart ngecekdata to continue using plugins or report this issue."]
         } else {
           this.errors = null
         }

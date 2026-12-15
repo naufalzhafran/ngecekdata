@@ -31,7 +31,7 @@ export const platformWarnings: Record<string, PlatformWarning[]> = {
   'ssh-agent': [
     {
       configKey: 'isSnap',
-      message: 'SSH Agent Forwarding is not available in the Snap version of Beekeeper Studio due to the Snap security model.',
+      message: 'SSH Agent Forwarding is not available in the Snap version of ngecekdata due to the Snap security model.',
       link: 'https://docs.beekeeperstudio.io/installation/linux/#ssh-key-access-for-the-snap',
       linkText: 'Learn more',
     },

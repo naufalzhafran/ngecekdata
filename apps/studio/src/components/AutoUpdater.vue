@@ -6,7 +6,7 @@
 import Noty from 'noty'
 import Vue from 'vue'
 
-const MANAGED_UPDATE_TEXT = "A new version of Beekeeper Studio is available. Contact your system administrator to install it."
+const MANAGED_UPDATE_TEXT = "A new version of ngecekdata is available. Contact your system administrator to install it."
 
 type NoticeButton = [label: string, classes: string, onClick: (notice: Noty) => void]
 
@@ -55,14 +55,14 @@ export default Vue.extend({
     notifyManaged(_event, version?: string) {
       // Noty renders text as HTML, so only a plain version string goes in
       const text = /^[0-9A-Za-z.+-]+$/.test(version || '')
-        ? `Beekeeper Studio ${version} is available. Contact your system administrator to install it.`
+        ? `ngecekdata ${version} is available. Contact your system administrator to install it.`
         : MANAGED_UPDATE_TEXT
       this.showNotice(text, [
         ['OK', 'btn btn-primary', (notice) => notice.close()],
       ])
     },
     notifyDownloaded() {
-      this.showNotice("Update downloaded. Restart Beekeeper Studio to install", [
+      this.showNotice("Update downloaded. Restart ngecekdata to install", [
         ['Later', 'btn btn-flat', (notice) => notice.close()],
         ['Restart Now', 'btn btn-primary', this.triggerInstall],
       ])

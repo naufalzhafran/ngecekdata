@@ -1,13 +1,13 @@
 {
   "name": "beekeeper-studio",
+  "productName": "ngecekdata",
   "version": "6.3.5",
   "private": true,
-  "desktopName": "beekeeper-studio.desktop",
+  "desktopName": "ngecekdata.desktop",
   "description": "An easy-to use SQL query editor and database UI for Mac, Windows, and Linux",
   "author": {
-    "name": "Beekeeper Studio Team",
-    "email": "matthew@rathbonelabs.com",
-    "url": "https://beekeeperstudio.io"
+    "name": "ngecekdata contributors (based on Beekeeper Studio by Beekeeper Studio, Inc.)",
+    "url": "https://github.com/naufalzhafran/ngecekdata"
   },
   "scripts": {
     "build:esbuild": "node ./esbuild.mjs",
@@ -248,5 +248,5 @@
     "> 1%",
     "last 2 versions"
   ],
-  "repository": "git@github.com:beekeeper-studio/beekeeper-studio.git"
+  "repository": "git@github.com:naufalzhafran/ngecekdata.git"
 }

@@ -182,7 +182,7 @@ export default Vue.extend({
     },
     restartNotification() {
       return new Noty({
-        text: "You must restart Beekeeper Studio for this change to take effect.",
+        text: "You must restart ngecekdata for this change to take effect.",
         layout: 'bottomRight',
         timeout: false,
         closeWith: ['click', 'button'],

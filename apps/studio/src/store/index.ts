@@ -194,7 +194,7 @@ const store = new Vuex.Store<State>({
     selectedSidebarItem: null,
     workspaceId: LocalWorkspace.id,
     storeInitialized: false,
-    windowTitle: 'Beekeeper Studio',
+    windowTitle: 'ngecekdata',
     defaultSchema: null,
     versionString: null,
     connError: null,
@@ -527,8 +527,8 @@ const store = new Vuex.Store<State>({
     updateWindowTitle(context) {
       const config = context.state.usedConfig
       let title = config
-        ? `${BeekeeperPlugin.buildConnectionName(config, context.state.database)} - Beekeeper Studio`
-        : 'Beekeeper Studio'
+        ? `${BeekeeperPlugin.buildConnectionName(config, context.state.database)} - ngecekdata`
+        : 'ngecekdata'
       if (context.getters.isTrial && context.getters.isUltimate) {
         const days = context.rootGetters['licenses/licenseDaysLeft']
         title += ` - Free Trial (${pluralize('day', days, true)} left)`

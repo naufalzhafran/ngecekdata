@@ -109,11 +109,11 @@ export default class NativeMenuActionHandlers implements IMenuActionHandler {
   }
   about(): void {
     app.setAboutPanelOptions({
-      applicationName: "Beekeeper Studio",
+      applicationName: "ngecekdata",
       applicationVersion: app.getVersion(),
-      copyright: "Beekeeper Studio Team",
-      authors: ["Matthew Rathbone", "Gregory Garden", "All the wonderful Github contributors"],
-      website: "https://beekeeperstudio.io",
+      copyright: "ngecekdata contributors. Based on Beekeeper Studio, Copyright (C) Beekeeper Studio, Inc. GPLv3.",
+      authors: ["ngecekdata contributors", "Beekeeper Studio authors: Matthew Rathbone, Gregory Garden, and all the wonderful Github contributors"],
+      website: "https://github.com/naufalzhafran/ngecekdata",
       iconPath: getIcon()
     })
     app.showAboutPanel()

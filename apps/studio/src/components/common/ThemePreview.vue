@@ -56,7 +56,7 @@
               <span class="traffic-light minimize" />
               <span class="traffic-light maximize" />
             </span>
-            <span class="title">Beekeeper Studio</span>
+            <span class="title">ngecekdata</span>
             <span class="titlebar-actions">
               <template v-if="!$config.isMac">
                 <i class="material-icons">remove</i>

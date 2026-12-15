@@ -29,7 +29,7 @@ describe('window title and the active database', () => {
 
     await store.dispatch('changeDatabase', 'second')
 
-    expect(lastTitle()).toContain('localhost:5432/second - Beekeeper Studio')
+    expect(lastTitle()).toContain('localhost:5432/second - ngecekdata')
     expect(store.state.windowTitle).toBe(lastTitle())
   })
 
@@ -38,17 +38,17 @@ describe('window title and the active database', () => {
 
     await store.dispatch('changeDatabase', 'second')
 
-    expect(lastTitle()).toContain('localhost:5432/second - Beekeeper Studio')
+    expect(lastTitle()).toContain('localhost:5432/second - ngecekdata')
   })
 
   it('shows the database after a custom connection name, from the start', async () => {
     connectedTo({ name: 'Production', defaultDatabase: 'first' })
 
     await store.dispatch('updateWindowTitle')
-    expect(lastTitle()).toContain('Production (first) - Beekeeper Studio')
+    expect(lastTitle()).toContain('Production (first) - ngecekdata')
 
     await store.dispatch('changeDatabase', 'second')
-    expect(lastTitle()).toContain('Production (second) - Beekeeper Studio')
+    expect(lastTitle()).toContain('Production (second) - ngecekdata')
   })
 
   it('shows only the custom name when there is no database', async () => {
@@ -56,7 +56,7 @@ describe('window title and the active database', () => {
 
     await store.dispatch('updateWindowTitle')
 
-    expect(lastTitle()).toContain('Production - Beekeeper Studio')
+    expect(lastTitle()).toContain('Production - ngecekdata')
   })
 
   it('does not add the file path of a named file database', async () => {
@@ -64,7 +64,7 @@ describe('window title and the active database', () => {
 
     await store.dispatch('updateWindowTitle')
 
-    expect(lastTitle()).toContain('Local - Beekeeper Studio')
+    expect(lastTitle()).toContain('Local - ngecekdata')
   })
 
   it('drops the database when the namespace changes', async () => {
@@ -72,6 +72,6 @@ describe('window title and the active database', () => {
 
     await store.dispatch('changeNamespace', 'other')
 
-    expect(lastTitle()).toContain('localhost:5432 - Beekeeper Studio')
+    expect(lastTitle()).toContain('localhost:5432 - ngecekdata')
   })
 })

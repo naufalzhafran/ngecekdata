@@ -326,8 +326,8 @@ export class SqlServerConnector extends DatabaseConnector<
     } catch {
       throw new Error(
         (process.platform === 'win32'
-          ? 'Integrated authentication is unavailable: the msnodesqlv8 native module could not be loaded. Try reinstalling Beekeeper Studio.'
-          : 'Integrated authentication is unavailable: the msnodesqlv8 native module could not be loaded. Install unixODBC and the Microsoft ODBC Driver 18 for SQL Server, then reinstall Beekeeper Studio.') +
+          ? 'Integrated authentication is unavailable: the msnodesqlv8 native module could not be loaded. Try reinstalling ngecekdata.'
+          : 'Integrated authentication is unavailable: the msnodesqlv8 native module could not be loaded. Install unixODBC and the Microsoft ODBC Driver 18 for SQL Server, then reinstall ngecekdata.') +
         ` See ${WIN_AUTH_DOCS_URL} for setup.`
       )
     }

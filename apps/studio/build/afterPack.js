@@ -24,8 +24,8 @@ module.exports = async function (context) {
     'resources',
     'launcher-script.sh'
   )
-  // rename beekeeper-studio to beekeeper-studio-bin
+  // rename ngecekdata to ngecekdata-bin
   await renameAsync(sourceExecutable, targetExecutable)
-  // rename launcher script to beekeeper-studio
+  // rename launcher script to ngecekdata
   await renameAsync(launcherScript, sourceExecutable)
 }

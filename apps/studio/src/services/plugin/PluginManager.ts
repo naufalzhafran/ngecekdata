@@ -243,7 +243,7 @@ export default class PluginManager extends Hookable<PluginManager, PluginModuleH
       if (!this.isPluginLoadable(latestRelease.manifest)) {
         throw new PluginSystemError(
           "PLUGIN_NOT_SUPPORTED",
-          `${latestRelease.manifest.name} requires Beekeeper Studio ≥ 5.5.0. Please update the app first.`
+          `${latestRelease.manifest.name} requires ngecekdata ≥ 5.5.0. Please update the app first.`
         );
       }
 

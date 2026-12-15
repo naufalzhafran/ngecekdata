@@ -90,7 +90,7 @@ describe("AutoUpdater", () => {
 
     it("installs a downloaded update", () => {
       handlers["update-downloaded"]();
-      const notice = noticeWith("Restart Beekeeper Studio to install");
+      const notice = noticeWith("Restart ngecekdata to install");
 
       click(notice, "Restart Now");
 
@@ -99,11 +99,11 @@ describe("AutoUpdater", () => {
 
     it("asks again to restart after Later", () => {
       handlers["update-downloaded"]();
-      click(noticeWith("Restart Beekeeper Studio to install"), "Later");
+      click(noticeWith("Restart ngecekdata to install"), "Later");
 
       handlers["update-downloaded"]();
 
-      expect(noticeWith("Restart Beekeeper Studio to install").visible).toBe(true);
+      expect(noticeWith("Restart ngecekdata to install").visible).toBe(true);
     });
   });
 
@@ -124,7 +124,7 @@ describe("AutoUpdater", () => {
       const notice = noticeWith("system administrator");
       expect(notice.visible).toBe(true);
       expect(notice.options.text).toBe(
-        "Beekeeper Studio 6.2.0 is available. Contact your system administrator to install it."
+        "ngecekdata 6.2.0 is available. Contact your system administrator to install it."
       );
     });
 
@@ -150,7 +150,7 @@ describe("AutoUpdater", () => {
       handlers["managed-update"]({}, '<img src=x onerror="alert(1)">');
 
       expect(noticeWith("system administrator").options.text).toBe(
-        "A new version of Beekeeper Studio is available. Contact your system administrator to install it."
+        "A new version of ngecekdata is available. Contact your system administrator to install it."
       );
     });
   });
@@ -160,7 +160,7 @@ describe("AutoUpdater", () => {
     handlers["update-downloaded"]();
 
     expect(notys.filter((n) => n.visible).map((n) => n.options.text)).toEqual([
-      "Update downloaded. Restart Beekeeper Studio to install",
+      "Update downloaded. Restart ngecekdata to install",
     ]);
   });
 });

@@ -126,7 +126,7 @@ export default Vue.extend({
       const n = new Noty({
         text: `<div class="noty-onboarding-title">
                 <img class="noty-onboarding-logo" src="${logoUrl}">
-                Welcome to Beekeeper Studio!
+                Welcome to ngecekdata!
               </div>
               <div class="noty-onboarding-body">
                 Double click the demo database to explore app features
@@ -163,7 +163,7 @@ export default Vue.extend({
       const n = new Noty({
         text: `<div class="noty-onboarding-title">ARM64 version available</div>
               <div class="noty-onboarding-body">
-                This is the x64 version of Beekeeper Studio, running under emulation on an ARM PC.
+                This is the x64 version of ngecekdata, running under emulation on an ARM PC.
                 The ARM64 version runs natively, so it's faster and uses less battery.
                 <a class="link" href="${ARM64_BUILD_DOCS_URL}">What's different on ARM64</a>
               </div>`,

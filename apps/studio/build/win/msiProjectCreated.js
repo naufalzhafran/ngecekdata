@@ -25,7 +25,7 @@ const path = require('path')
 const MARKER_FILE = 'msi-install.txt'
 
 const MARKER_CONTENTS = [
-  'This copy of Beekeeper Studio was installed from the Windows Installer (MSI) package.',
+  'This copy of ngecekdata was installed from the Windows Installer (MSI) package.',
   'Automatic updates are disabled. To upgrade, deploy a newer MSI.',
   'Do not delete this file.',
   ''
@@ -36,7 +36,7 @@ const COMPONENT_GROUP = '<ComponentGroup Id="ProductComponents" Directory="APPLI
 // project.wxs is the MSI's file list: electron-builder writes one
 // <Component><File .../></Component> entry per file of the packaged app into
 // the ProductComponents group. This adds one more entry, for the marker, so
-// the MSI installs it next to Beekeeper Studio.exe.
+// the MSI installs it next to ngecekdata.exe.
 function addMarkerComponent(wxs) {
   if (wxs.includes(`Name="${MARKER_FILE}"`)) return wxs
 
@@ -69,13 +69,13 @@ const VC_RUNTIMES = {
   x64: {
     property: 'BKS_VCRUNTIME_X64',
     key: 'SOFTWARE\\Microsoft\\VisualStudio\\14.0\\VC\\Runtimes\\x64',
-    message: 'Beekeeper Studio requires the Microsoft Visual C++ Redistributable (x64). ' +
+    message: 'ngecekdata requires the Microsoft Visual C++ Redistributable (x64). ' +
       'Install it from https://aka.ms/vc14/vc_redist.x64.exe, then run this installer again.',
   },
   arm64: {
     property: 'BKS_VCRUNTIME_ARM64',
     key: 'SOFTWARE\\Microsoft\\VisualStudio\\14.0\\VC\\Runtimes\\ARM64',
-    message: 'Beekeeper Studio requires the Microsoft Visual C++ Redistributable (ARM64). ' +
+    message: 'ngecekdata requires the Microsoft Visual C++ Redistributable (ARM64). ' +
       'Install it from https://aka.ms/vc14/vc_redist.arm64.exe, then run this installer again.',
   },
 }
@@ -111,7 +111,7 @@ function addVcRuntimeCheck(wxs, arch = 'x64') {
 
 const PROCESSOR_ARCHITECTURE_PROPERTY = 'BKS_PROCESSOR_ARCHITECTURE'
 const ARM64_ONLY_MESSAGE = 'This installer is for Windows on ARM (ARM64) PCs. ' +
-  'Use the x64 Beekeeper Studio MSI on this PC.'
+  'Use the x64 ngecekdata MSI on this PC.'
 
 // PROCESSOR_ARCHITECTURE in the machine environment is the native CPU (AMD64,
 // ARM64), whichever architecture the reading process runs as. Win64="yes" is

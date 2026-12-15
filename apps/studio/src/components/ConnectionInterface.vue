@@ -21,7 +21,7 @@
             v-else-if="!config.connectionType"
             class="empty-state welcome"
           >
-            <h3 class="welcome-title">Welcome to Beekeeper Studio</h3>
+            <h3 class="welcome-title">Welcome to ngecekdata</h3>
             <p>Start by adding new connection.</p>
             <p>Or connection from a URL.</p>
             <div class="actions">
@@ -271,7 +271,7 @@
         </div>
 
         <small class="app-version">
-          <a href="https://www.beekeeperstudio.io/releases/latest">Beekeeper Studio {{ version }}</a>
+          <a href="https://github.com/naufalzhafran/ngecekdata/releases/latest">ngecekdata {{ version }}</a>
         </small>
       </div>
     </div>

@@ -66,11 +66,11 @@ export default class extends DefaultMenu {
         this.menuItems.addBeekeeper,
         this.menuItems.showUserConfig,
         this.menuItems.devtools,
-        // Moved to Beekeeper Studio menu for mac
+        // Moved to ngecekdata menu for mac
         ...(!this.platformInfo.isMac ? [this.menuItems.checkForUpdate] : []),
         this.menuItems.restart,
         { type: 'separator' },
-        // Moved to Beekeeper Studio menu for mac
+        // Moved to ngecekdata menu for mac
         ...(!this.platformInfo.isMac ? [this.menuItems.about] : []),
         this.menuItems.enterLicense,
       ]
@@ -88,7 +88,7 @@ export default class extends DefaultMenu {
     const appMenu: Electron.MenuItemConstructorOptions[] = []
     if (this.platformInfo.isMac) {
       appMenu.push({
-        label: "Beekeeper Studio",
+        label: "ngecekdata",
         role: "appMenu",
         submenu: [
           this.menuItems.about,
@@ -119,7 +119,7 @@ export default class extends DefaultMenu {
         this.menuItems.quickSearch,
         this.menuItems.reconnect,
         this.menuItems.disconnect,
-        // Moved to Beekeeper Studio menu for mac
+        // Moved to ngecekdata menu for mac
         ...(!this.platformInfo.isMac ? [this.menuItems.quit] : []),
       ]
     }

@@ -3,7 +3,7 @@
     <div class="alert alert-info">
       <i class="material-icons-outlined">info</i>
       <div v-if="showCli">
-        You are signing in using the <b>'Azure CLI'</b> Beekeeper Studio will attempt to use the AZ tool in path specified.
+        You are signing in using the <b>'Azure CLI'</b> ngecekdata will attempt to use the AZ tool in path specified.
         <a href="https://docs.beekeeperstudio.io/user_guide/connecting/azure-entraid/#azure-cli-authentication">Learn more</a>
       </div>
       <div v-else>

@@ -22,7 +22,7 @@
         tool-name="aws"
         label="AWS CLI Path"
         docs-href="https://docs.beekeeperstudio.io/user_guide/connecting/amazon-rds"
-        help-tooltip="You are signing in using the <code>AWS CLI</code>. Beekeeper Studio will attempt to use the AWS CLI tool at the specified path."
+        help-tooltip="You are signing in using the <code>AWS CLI</code>. ngecekdata will attempt to use the AWS CLI tool at the specified path."
         :value="cliPath"
         @input="val => $set(config.iamAuthOptions, 'cliPath', val)"
       />

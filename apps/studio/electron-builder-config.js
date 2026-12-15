@@ -37,8 +37,8 @@ if (process.platform === 'win32' && windowsArch === 'arm64' && !process.env.ELEC
 }
 
 module.exports = {
-  appId: "io.beekeeperstudio.desktop",
-  productName: "Beekeeper Studio",
+  appId: "io.github.naufalzhafran.ngecekdata",
+  productName: "ngecekdata",
   releaseInfo: {
     releaseNotesFile: "build/release-notes.md"
   },
@@ -184,6 +184,7 @@ module.exports = {
     publish: ['github']
   },
   linux: {
+    executableName: "ngecekdata",
     icon: './public/icons/png/',
     category: "Development",
     target: [
@@ -197,11 +198,11 @@ module.exports = {
     // Align the installed .desktop filename with the WM_CLASS Electron reports at
     // runtime (derived from desktopName in package.json) so desktop environments
     // associate running windows with the launcher entry. Both resolve to
-    // beekeeper-studio.desktop / StartupWMClass=beekeeper-studio.
+    // ngecekdata.desktop / StartupWMClass=ngecekdata.
     syncDesktopName: true,
     desktop: {
       entry: {
-        'StartupWMClass': 'beekeeper-studio',
+        'StartupWMClass': 'ngecekdata',
       }
     },
     publish: ['github']
@@ -320,8 +321,8 @@ module.exports = {
     additionalLightArgs: ['-sval'],
   },
   appx: {
-    applicationId: "beekeeperstudio",
+    applicationId: "ngecekdata",
     publisher: certSubject.replaceAll('"', "&quot;"),
-    publisherDisplayName: "Beekeeper Studio"
+    publisherDisplayName: "ngecekdata"
   }
 }
