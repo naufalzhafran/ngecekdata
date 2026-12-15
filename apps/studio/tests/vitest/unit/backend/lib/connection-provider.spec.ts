@@ -4,7 +4,7 @@ import os from "os";
 import path from "path";
 import tmp from "tmp";
 
-vi.mock("@commercial/backend/lib/db/server", () => ({
+vi.mock("@/backend/lib/db/server", () => ({
   createServer: vi.fn(),
 }));
 
@@ -13,7 +13,7 @@ vi.mock("@/common/bksConfig", () => ({
   default: { security: { disableSshConfigMatchExec: false } },
 }));
 
-import connectionProvider from "@commercial/backend/lib/connection-provider";
+import connectionProvider from "@/backend/lib/connection-provider";
 
 function makeConfig(overrides: Record<string, unknown> = {}) {
   return {

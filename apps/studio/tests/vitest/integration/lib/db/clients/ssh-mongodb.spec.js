@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeAll, afterAll } from "vitest"
 import { DockerComposeEnvironment, Wait } from 'testcontainers'
-import ConnectionProvider from '@commercial/backend/lib/connection-provider';
+import ConnectionProvider from '@/backend/lib/connection-provider';
 import { dbtimeout } from '@tests/lib/db'
 import { TestOrmConnection } from '@tests/lib/TestOrmConnection';
 

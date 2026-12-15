@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeAll, afterAll } from "vitest"
 import { GenericContainer, StartedTestContainer, Wait } from 'testcontainers'
 import { SignJWT, generateKeyPair, exportJWK } from 'jose'
 import { Client as PgClient } from 'pg'
-import { createServer } from '@commercial/backend/lib/db/server'
+import { createServer } from '@/backend/lib/db/server'
 import { IDbConnectionServerConfig } from '@/lib/db/types'
 import { dbtimeout } from '@tests/lib/db'
 

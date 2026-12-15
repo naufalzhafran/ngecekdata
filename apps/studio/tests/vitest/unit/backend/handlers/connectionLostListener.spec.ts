@@ -3,9 +3,9 @@ import { EventEmitter } from "events";
 // connHandlers pulls in every db client through the connection provider, and
 // loading those under jsdom fails on AbortSignal.timeout. None of it is needed
 // to exercise the connection-lost listener wiring.
-vi.mock('@commercial/backend/lib/connection-provider', () => ({ default: {} }))
+vi.mock('@/backend/lib/connection-provider', () => ({ default: {} }))
 
-import { ConnHandlers } from '@commercial/backend/handlers/connHandlers'
+import { ConnHandlers } from '@/backend/handlers/connHandlers'
 import { newState, removeState, state } from '@/handlers/handlerState'
 
 const SID = 'connection-lost-listener-test'

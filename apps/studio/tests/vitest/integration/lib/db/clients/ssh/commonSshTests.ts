@@ -12,7 +12,7 @@ import { BasicDatabaseClient } from "@/lib/db/clients/BasicDatabaseClient";
 import { dbtimeout } from "@tests/lib/db";
 import { SshEnvironment } from "./SshEnvironment";
 import { ConnectionType, IDbConnectionServerConfig } from "@/lib/db/types";
-import { createServer } from "@commercial/backend/lib/db/server";
+import { createServer } from "@/backend/lib/db/server";
 
 export function runSshTests(dbType: ConnectionType) {
   describe(`SSH Tunnel Tests - ${dbType}`, () => {

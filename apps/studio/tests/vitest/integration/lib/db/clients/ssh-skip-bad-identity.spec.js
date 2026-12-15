@@ -20,7 +20,7 @@ import * as os from 'os'
 import * as path from 'path'
 import { DockerComposeEnvironment, Wait } from 'testcontainers'
 import { dbtimeout } from '@tests/lib/db'
-import ConnectionProvider from '@commercial/backend/lib/connection-provider'
+import ConnectionProvider from '@/backend/lib/connection-provider'
 import { TestOrmConnection } from '@tests/lib/TestOrmConnection'
 
 const mocks = vi.hoisted(() => ({

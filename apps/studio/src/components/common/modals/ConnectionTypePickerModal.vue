@@ -128,7 +128,7 @@ export default Vue.extend({
       ];
     },
     types(): Type[] {
-      return this.$config.defaults.connectionTypes
+      return this.$config.defaults.supportedConnectionTypes
         .map((type) => ({
           ...type,
           isCommunity: !isUltimateType(type.value),

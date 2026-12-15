@@ -2,7 +2,7 @@ import { describe, vi, beforeAll, afterAll } from "vitest"
 import { Pos } from "codemirror";
 import { GenericContainer, StartedTestContainer, Wait } from "testcontainers";
 import { BasicDatabaseClient } from "@/lib/db/clients/BasicDatabaseClient";
-import { createServer } from "@commercial/backend/lib/db/server";
+import { createServer } from "@/backend/lib/db/server";
 import { testCompletions, setConnectionForTests } from "./mongoHelpers";
 import { dbtimeout } from "@tests/lib/db";
 

@@ -5,7 +5,7 @@
   },
   "compilerOptions": {
     "rootDirs": [
-      "src", "src-commercial", "tests"
+      "src", "tests"
     ],
     "target": "es2018",
     "module": "esnext",
@@ -18,7 +18,6 @@
     "paths": {
       "@/*": ["./src/*"],
       "@shared/*": ["./src/shared/*"],
-      "@commercial/*": ["./src-commercial/*"],
       "@tests/*": ["./tests/*"],
       "@beekeeperstudio/ui-kit": ["../ui-kit/dist"],
       "@beekeeperstudio/ui-kit/*": ["../ui-kit/dist/*"]

@@ -1,4 +1,4 @@
-// Uint8Array hex/base64 methods, same polyfill set as src-commercial/entrypoints/renderer.ts
+// Uint8Array hex/base64 methods, same polyfill set as src/entrypoints/renderer.ts
 import 'core-js/actual/typed-array/from-base64'
 import 'core-js/actual/typed-array/from-hex'
 import 'core-js/actual/typed-array/to-base64'

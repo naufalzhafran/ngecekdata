@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest"
 import os from 'os'
-import { createServer } from '@commercial/backend/lib/db/server'
+import { createServer } from '@/backend/lib/db/server'
 import { IDbConnectionServerConfig } from '@/lib/db/types'
 
 // Exercises the SQL Server integrated-authentication path (windowsAuthEnabled +

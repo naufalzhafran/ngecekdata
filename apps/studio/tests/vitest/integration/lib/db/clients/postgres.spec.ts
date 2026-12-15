@@ -7,7 +7,7 @@ import { errorMessages } from '@/lib/db/clients/utils'
 import { PostgresClient, STQOptions } from '@/lib/db/clients/postgresql'
 import { safeSqlFormat } from '@/common/utils';
 import _ from 'lodash';
-import { createServer } from '@commercial/backend/lib/db/server'
+import { createServer } from '@/backend/lib/db/server'
 import { PostgresTestDriver } from './postgres/container'
 import fs from 'fs';
 import path from 'path';

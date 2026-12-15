@@ -111,7 +111,7 @@ export const IamAuthTypes = [
 export const AzureAuthTypes = [
   // Can't have 2FA, kinda redundant now
   // { name: 'Password', value: AzureAuthType.Password },
-  { name: 'Azure AD SSO', value: AzureAuthType.AccessToken },
+  // Azure AD SSO (browser sign-in) needed Beekeeper Studio's cloud as a redirect relay; not available.
   // This may be reactivated when we move to client server architecture
   // { name: 'MSI VM', value: AzureAuthType.MSIVM },
   { name: 'Azure Service Principal Secret', value: AzureAuthType.ServicePrincipalSecret },
@@ -409,3 +409,14 @@ export interface IBasicDatabaseClient {
   getQueryForFilter(filter: TableFilter): Promise<string>
   getFilteredDataCount(table: string, schema: string | null, filter: string ): Promise<string>
 }
+
+/** Engines with a driver in ngecekdata (all GPL). Keep in sync with src/backend/lib/db/client.ts. */
+export const SupportedConnectionTypeValues: readonly ConnectionType[] = [
+  'mysql', 'tidb', 'starrocks', 'mariadb', 'postgresql', 'sqlite', 'sqlserver',
+  'redshift', 'cockroachdb', 'greengage', 'bigquery', 'redis', 'bedrock',
+]
+
+/** The connection types offered when creating a connection. */
+export const SupportedConnectionTypes = ConnectionTypes.filter((t) =>
+  SupportedConnectionTypeValues.includes(t.value)
+)

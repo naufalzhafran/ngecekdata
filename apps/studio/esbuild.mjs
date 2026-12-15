@@ -99,14 +99,14 @@ const aliasFor = (loggerFile) => ({
 
 const mainArgs = {
   ...commonArgs,
-  entryPoints: ['src-commercial/entrypoints/main.ts', 'src-commercial/entrypoints/preload.ts'],
+  entryPoints: ['src/entrypoints/main.ts', 'src/entrypoints/preload.ts'],
   alias: aliasFor('mainLogger.ts'),
   plugins: [getElectronPlugin("Main")]
 }
 
 const utilityArgs = {
   ...commonArgs,
-  entryPoints: ['src-commercial/entrypoints/utility.ts'],
+  entryPoints: ['src/entrypoints/utility.ts'],
   alias: aliasFor('utilityLogger.ts'),
   plugins: [getElectronPlugin("Utility")]
 }

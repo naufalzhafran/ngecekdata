@@ -1,5 +1,5 @@
 import { IPlatformInfo } from './common/IPlatformInfo';
-import { ConnectionTypes, keymapTypes } from './lib/db/types'
+import { ConnectionTypes, SupportedConnectionTypes, keymapTypes } from './lib/db/types'
 import globals from '@/common/globals'
 
 let platformInfo: IPlatformInfo;
@@ -42,6 +42,7 @@ export function buildConfig(platInfo: IPlatformInfo) {
     snapSshPlug,
     defaults: {
       connectionTypes: ConnectionTypes,
+      supportedConnectionTypes: SupportedConnectionTypes,
       keymapTypes: keymapTypes,
     },
     maxResults: globals.maxResults
@@ -57,6 +58,7 @@ export default {
 
   defaults: {
     connectionTypes: ConnectionTypes,
+    supportedConnectionTypes: SupportedConnectionTypes,
     keymapTypes: keymapTypes
   },
 }
